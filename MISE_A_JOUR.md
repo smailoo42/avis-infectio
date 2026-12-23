@@ -7,6 +7,8 @@ Nouveautés publiées depuis la date de `source/version.json`, sources officiell
 SPILF (infectiologie.com), HAS, HCSP, CA-SFM/EUCAST, SFAR, GPIP, ESCMID, ESC, IDSA, OMS, ministère algérien de la Santé et INSP, nomenclature nationale algérienne des médicaments.
 Points déjà repérés : SPILF, SFPT et CA-SFM, doses 2026 (l'app utilise l'édition 2025) ; instruction algérienne rage plus récente que février 2016 ; guide national VIH algérien 2023.
 
+Comparer aussi les fiches déjà écrites, pas seulement chercher du nouveau : ouvrir https://recospilf.infectiologie.com/pathologie/ et relire chaque page dont la date « version actualisée » est plus récente que la dernière version de l'app. Pas encore comparé (décembre 2026) : tuberculose, VIH, brucellose, leishmaniose, paludisme, doses de l'enfant, tableau des spectres.
+
 ## 2. Proposer
 Pour chaque changement : fiche concernée, texte actuel, nouveau texte, source avec lien et date, importance. Lire le document lui-même, pas seulement un résumé. Une dose lue seulement dans un résumé est signalée comme telle. Aucun changement utile : le dire, et s'arrêter là.
 Phrases courtes et simples, en français. Le propriétaire lit sur son téléphone.

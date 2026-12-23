@@ -25,6 +25,8 @@ with P() as p:
                 call(i)
                 for n,q in enumerate(qs):
                     if random.random()<.85:g.click(f'[data-q="{n}"][data-o="{random.randrange(len(q[1]))}"]')
+                g.wait_for_timeout(15)
+                if g.evaluate("(()=>{const o=document.querySelector('#cdt'),a=o.innerHTML;cdOut();return a!=o.innerHTML})()"):bad.add((i,'retard'))
                 if i!='aes':
                     g.fill('#age',str(random.choice([3,30,45,72])));
                     if random.random()<.5:g.fill('#pwt','70')

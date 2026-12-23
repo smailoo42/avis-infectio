@@ -72,17 +72,48 @@ prazi|40 mg/kg en dose unique (bilharziose) ; 5 à 10 mg/kg (ténia)||W
 iverm|200 µg/kg en dose unique, à jeun||W
 antim|20 mg d'antimoine/kg/j pendant 28 à 30 j||W
 `).map(r=>[r[0],{s:r[1],h:r[2],o:r[3]}]));
-const PSN={S:'SPILF, SFPT et CA-SFM 2025',E:'ESC 2023',M:'SPILF, méningites 2018',A:'AP-HP Nord 2025',F:'OMEDIT 2026',U:'Northwestern 2026',W:'OMS, MSF ou CDC',N:'NIH, infections opportunistes',R:'revues récentes',H:'HAS et SPILF 2025',K:'dose usuelle NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
+const PSN={I:'SPILF, fiches 2025-2026',S:'SPILF, SFPT et CA-SFM 2025',E:'ESC 2023',M:'SPILF, méningites 2018',A:'AP-HP Nord 2025',F:'OMEDIT 2026',U:'Northwestern 2026',W:'OMS, MSF ou CDC',N:'NIH, infections opportunistes',R:'revues récentes',H:'HAS et SPILF 2025',K:'dose usuelle NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
 // DOSES PAR SITE : méninges et cerveau (M), valves (E)
 const PSITE={M:{c3g:['Céfotaxime : 50 mg/kg, puis 300 mg/kg/j en 4 perfusions ou en continu. Ou ceftriaxone : 100 mg/kg/j en 1 ou 2 perfusions','M'],amox:['200 mg/kg/j en 4 à 6 perfusions, ou en continu','M'],genta:['5 mg/kg/j en une injection, 5 jours','M'],mero:['2 g/8h','M'],vanco:['30 mg/kg en 1 h, puis 40 à 60 mg/kg/j en continu','M'],sxt:['Triméthoprime 10 à 20 mg/kg/j en 4 perfusions','M'],aciclo:['Aciclovir IV : 10 mg/kg/8h','A'],cloxa:['200 mg/kg/j en 6 perfusions, ou en continu (haut de la fourchette)','S'],cefaz:['Passe mal dans le cerveau : avis avant de l\'utiliser ici','K']},
-E:{amox:['200 mg/kg/j IV en 4 à 6 fois','E'],c3g:['Ceftriaxone : 4 g/j en 2 fois','E'],cloxa:['12 g/j IV en 4 à 6 fois','E'],cefaz:['6 g/j IV en 3 fois','E'],genta:['3 mg/kg/j en une injection, maximum 240 mg/j, 2 semaines','E'],vanco:['30 mg/kg/j en 2 fois, à adapter au dosage','E'],dapto:['10 mg/kg/j en une fois','E'],rifam:['900 à 1200 mg/j en 2 ou 3 fois','E']}};
+E:{amox:['200 mg/kg/j IV en 4 à 6 fois','E'],c3g:['Ceftriaxone : 4 g/j en 2 fois','E'],cloxa:['12 g/j IV en 4 à 6 fois','E'],cefaz:['100 mg/kg/j IV en 3 fois ou en continu après 2 g','I'],genta:['Départ, seulement si sepsis : 5 mg/kg/j en une injection. Ensuite, selon le germe : 3 mg/kg/j, maximum 240 mg/j, 2 semaines','I'],vanco:['30 mg/kg/j en 2 fois, à adapter au dosage','E'],dapto:['10 mg/kg/j en une fois','E'],rifam:['900 à 1200 mg/j en 2 ou 3 fois','E']}};
 const PG={M:'meningite meninvirale encephherp abcescer listeriose neurosyph empyemesd thrombocer neurobruc meningnoso',E:'endocardite',H:'epidurite aureus sepsis purpuraf asplenique choctox phlebite infstim aortite absplen neutrofeb infcath osteoaig osteochr spondylo arthrite prothinf materiel sacroil necrosante ecthyma otitemal peritpost mediastinite enteroneut fievregreffe pancinf psoas pyomyo brulinf pyelemph hemocneg_d diphterie endophtalmie orbite'};
 const PGS=Object.fromEntries(Object.entries(PG).flatMap(([g,l])=>l.split(' ').map(x=>[x,g])));
 // DOSES PROPRES À UNE MALADIE : maladie[#ligne].médicament | dose | source
 const PD=Object.fromEntries(lines(`
-endocardite#0.amox|200 mg/kg/j IV en 4 à 6 fois (ampicilline : 12 g/j)|E
-endocardite#1.vanco|30 mg/kg/j en 2 fois, à adapter au dosage|E
-endocardite#1.rifam|900 à 1200 mg/j en 2 ou 3 fois|E
+endocardite#0.amox|200 mg/kg/j IV en 4 à 6 fois ou en continu, maximum 12 g/j|I
+endocardite#0.cefaz|100 mg/kg/j IV en 3 fois ou en continu après 2 g|I
+endocardite#0.genta|5 mg/kg/j en une injection, seulement si sepsis|I
+endocardite#1.dapto|12 mg/kg/j en une fois|I
+endocardite#1.vanco|Charge de 20 à 30 mg/kg, puis 30 mg/kg/j en continu, à adapter au dosage|I
+endocardite#1.cefep|6 g/j en continu après 2 g|I
+endocardite#1.genta|5 mg/kg/j en une injection, seulement si sepsis|I
+legionellose.levo|500 mg, une à deux fois par jour, orale ou IV|I
+cdiff_d#2.fidaxo|200 mg/12h 10 j ; ou 200 mg/12h de J1 à J5, puis 200 mg un jour sur deux de J7 à J25|I
+cdiff_d#2.vanco|ORALE : 125 mg/6h 10 j ; ou dégressif : 125 mg/6h 14 j, puis /12h 7 j, puis /24h 7 j, puis tous les 2 jours 7 j, puis tous les 3 jours 7 j|I
+cdiff_d#3.vanco|ORALE : 125 mg/6h ; schéma dégressif à discuter|I
+pyelo#3.piptazo|4 g/8h en 30 min (dose en pipéracilline)|I
+pyelo#3.temo|2 g/8h, ou 6 g/j en continu après 2 g|I
+pyelo#3.cefox|Céfoxitine : 2 g/6h en 4 h|I
+pyelo#4.erta|1 g/24h|I
+pyelo#4.mero|1 g/8h en 3 h|I
+prostatite#2.piptazo|4 g/8h en 30 min (dose en pipéracilline)|I
+prostatite#2.temo|2 g/8h, ou 6 g/j en continu après 2 g|I
+prostatite#2.cefox|Céfoxitine : 2 g/6h en 4 h|I
+prostatite#3.erta|1 g/24h|I
+prostatite#3.mero|1 g/8h en 3 h|I
+pyeloh#3.piptazo|4 g/8h en 30 min (dose en pipéracilline)|I
+pyeloh#3.temo|2 g/8h, ou 6 g/j en continu après 2 g|I
+pyeloh#3.cefox|Céfoxitine : 2 g/6h en 4 h|I
+pyeloh#4.erta|1 g/24h|I
+pyeloh#4.mero|1 g/8h en 3 h|I
+cystiteh.fosfot|3 g à J1, J3 et J5|I
+cystiteh.amox|Orale : 1 g/8h|I
+pyeloh#0.c3g|Ceftriaxone : 1 g/24h. Céfotaxime : 1 g/8h|I
+pyeloh#0.cipro|Orale : 500 mg/12h|I
+pyeloh#1.c3g|Ceftriaxone : 2 g/24h. Céfotaxime : 2 g/8h en 4 h|I
+pyeloh.amik|30 mg/kg en dose unique|I
+pyeloh#2.mero|2 g/8h en 3 à 8 h|I
+pyeloh#2.imi|1 g/8h en 30 min|I
 endocardite#2.amox|200 mg/kg/j IV en 4 à 6 fois, 6 semaines|E
 endocardite#2.c3g|Ceftriaxone : 4 g/j en 2 fois, 6 semaines|E
 endocardite#3.cloxa|12 g/j IV en 4 à 6 fois, 4 à 6 semaines|E
@@ -106,7 +137,6 @@ pac#1.amoxclav|1 g/8h (dose en amoxicilline)|H
 pac#1.c3g|Ceftriaxone : 1 g/24h, ou céfotaxime : 1 g/8h|H
 pac#2.c3g|Ceftriaxone : 1 à 2 g/24h, ou céfotaxime : 1 à 2 g/8h|S
 pac.azithro|500 mg à J1, puis 250 mg/j jusqu'à J5. IV : 500 mg/24h. Autre macrolide IV : spiramycine 1,5 à 3 MUI/8h|A
-legionellose.levo|500 mg/12h, orale ou IV|S
 angine.amox|1 g/12h pendant 6 j|A
 raa.penig|Benzathine benzylpénicilline IM : prévention 1,2 MUI toutes les 3 à 4 semaines|F
 raa.amox|1 g/12h|S

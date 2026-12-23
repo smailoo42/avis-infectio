@@ -1,14 +1,18 @@
 {
- "v": 8,
- "nom": "1.7",
+ "v": 9,
+ "nom": "1.8",
  "date": "2026-12-23",
  "nouveautes": [
-  "Appels : conduite à tenir complète, avec antibiotique, dose, durée, examens et orientation.",
-  "Le service se propose dès la première lettre.",
-  "Case pour les antibiotiques déjà reçus, le nombre de jours et l'évolution.",
-  "Cases pour le terrain, le rein, les autres traitements, les examens faits et l'antibiogramme."
+  "Correction importante : dans les appels, la conduite à tenir affichée avait une réponse de retard. C'est réparé.",
+  "Urines à BLSE : pipéracilline-tazobactam, témocilline ou céfoxitine avant les carbapénèmes.",
+  "Deux nouvelles fiches : cystite et pyélonéphrite de l'homme.",
+  "Endocardite sans germe : schémas SPILF, avec céfazoline, et gentamicine seulement si sepsis.",
+  "Légionellose : durées raccourcies, 3 à 10 jours.",
+  "C. difficile : traitement des récidives.",
+  "Durées corrigées : méningites, abcès du cerveau et du foie, orchite, cholécystite, cathéter, arthrite, phlegmon.",
+  "Nouveau score NEWS2 pour dépister un patient qui s'aggrave."
  ],
  "fichier": "app.html",
- "sha256": "a24c2ce5db0062e3fb004f2f117c461568b745ac229a81b3058a3d3546807e38",
- "octets": 674429
+ "sha256": "9184cbf4a7b7e2b85d4c6f060452e241ccf5913b56a54312cda36daf1151365f",
+ "octets": 683137
 }

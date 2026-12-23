@@ -34,6 +34,7 @@ endocardite|brucellose|Brucella peut donner une endocardite, surtout aortique. S
 endocardite|hemocneg_d|Demander d'abord si un antibiotique a été donné avant les prélèvements. Ensuite sérologies Coxiella, Bartonella et Brucella.
 pyelo|prostatite|Homme fébrile avec signes urinaires : considérer la prostate. Cela change le relais oral et la durée. Chercher une rétention.
 pyelo|psoas|Douleur à l'extension de la hanche, ECBU négatif ou échec à 72 h : scanner pour abcès du psoas ou du rein.
+cystiteh|prostatite|Fièvre, frissons ou malaise chez un homme : prostatite jusqu'à preuve du contraire, 14 j. Sans fièvre : cystite, 7 j.
 cystite|pyelo|Fièvre, frissons ou douleur lombaire : ce n'est plus une cystite. ECBU et antibiotique à bonne diffusion dans le rein.
 cystite|colurinaire|Sans signe urinaire, une culture positive est une colonisation : pas de traitement, sauf grossesse ou geste urologique.
 peritb|ila|Compter les cellules : polynucléaires pour l'infection d'ascite, lymphocytes pour la tuberculose. Protéines hautes et ADA élevée : biopsie du péritoine.
@@ -62,7 +63,16 @@ f:n=>n<2?['Risque faible','Mortalité inférieure à 3 %. Traitement à domicile
 n:'Ne tient pas compte de l\'oxygène, des comorbidités ni du contexte social. Un sujet jeune hypoxémique peut avoir un score bas et être grave.'},
 {id:'qsofa',t:'qSOFA',s:'Repérer un patient infecté à risque',c:[[1,'Fréquence respiratoire de 22/min ou plus'],[1,'Trouble de la conscience'],[1,'Systolique de 100 mmHg ou moins']],
 f:n=>n<2?['Score inférieur à 2','N\'élimine PAS un sepsis. Regarder lactate, diurèse, marbrures et tendance.']:['Score de 2 ou plus','Risque accru de décès. Chercher une défaillance d\'organe, lactate, hémocultures et traitement sans délai.'],
-n:'Peu sensible. Les recommandations sepsis de 2021 déconseillent de l\'utiliser seul comme test de dépistage.'},
+n:'Peu sensible. Les recommandations sepsis de 2026 préfèrent NEWS2 pour le dépistage.'},
+{id:'news2',t:'NEWS2',mx:1,s:'Dépister un patient qui s\'aggrave, sepsis compris',c:[
+[3,'8 ou moins','Respiration (par min)'],[1,'9 à 11','Respiration (par min)'],[2,'21 à 24','Respiration (par min)'],[3,'25 ou plus','Respiration (par min)'],
+[3,'91 ou moins','SpO2 (%)'],[2,'92 ou 93','SpO2 (%)'],[1,'94 ou 95','SpO2 (%)'],[2,'Patient sous oxygène','Oxygène'],
+[3,'90 ou moins','Tension systolique (mmHg)'],[2,'91 à 100','Tension systolique (mmHg)'],[1,'101 à 110','Tension systolique (mmHg)'],[3,'220 ou plus','Tension systolique (mmHg)'],
+[3,'40 ou moins','Pouls (par min)'],[1,'41 à 50','Pouls (par min)'],[1,'91 à 110','Pouls (par min)'],[2,'111 à 130','Pouls (par min)'],[3,'131 ou plus','Pouls (par min)'],
+[3,'Confusion nouvelle, ou ne répond qu\'à la voix ou à la douleur, ou inconscient','Conscience'],
+[3,'35,0 ou moins','Température (°C)'],[1,'35,1 à 36,0','Température (°C)'],[1,'38,1 à 39,0','Température (°C)'],[2,'39,1 ou plus','Température (°C)']],
+f:(n,m)=>n>=7?['Risque élevé (7 ou plus)','Urgence : senior et réanimateur, surveillance continue. Si une infection est possible : lactate, hémocultures et antibiotique sans délai.']:n>=5?['Risque moyen (5 ou 6)','Évaluation médicale urgente, surveillance au moins toutes les heures. Penser au sepsis.']:m>=3?['Un critère à 3 points','Évaluation médicale urgente, même si le total est bas.']:['Risque bas (0 à 4)','N\'élimine pas un sepsis débutant. Continuer la surveillance et refaire le score.'],
+n:'Cocher une seule case par groupe ; rien si la valeur est normale. Adulte non enceinte. BPCO avec hypercapnie : l\'échelle de SpO2 est différente et n\'est pas dans cet outil. Barème du Royal College of Physicians, 2017.'},
 {id:'virsta',t:'VIRSTA',s:'Risque d\'endocardite si bactériémie à S. aureus',c:[[5,'Embolie cérébrale ou périphérique'],[5,'Méningite'],[4,'Matériel intracardiaque permanent ou antécédent d\'endocardite'],[4,'Injection de drogue'],[3,'Valvulopathie native connue'],[3,'Bactériémie persistante à 48 h'],[2,'Spondylodiscite'],[2,'Acquisition communautaire ou liée aux soins hors hôpital'],[1,'Sepsis grave ou choc'],[1,'CRP supérieure à 190 mg/L']],
 f:n=>n<3?['Risque faible (2 ou moins)','Environ 1 % d\'endocardite dans l\'étude d\'origine. L\'échographie transthoracique reste utile ; à recalculer si les hémocultures restent positives.']:['Risque élevé (3 ou plus)','Échographie transœsophagienne à faire rapidement.'],
 n:'Valable uniquement pour S. aureus, à évaluer dans les 48 premières heures.'},

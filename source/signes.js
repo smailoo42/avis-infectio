@@ -86,7 +86,7 @@ fievreond|Fièvre ondulante|fièvre sudoro-algique type de fièvre courbe malte|
 fievretier|Fièvre tous les 2 ou 3 jours|fièvre tierce quarte type de fièvre courbe accès palustre|s|g|palu3
 fievrebiph|Fièvre en deux temps|fièvre biphasique V grippal type de fièvre courbe|s|g|dengue2 leptospirose2 fievrejaune2 grippe1 polio_d1
 hypotherm|Hypothermie|température basse moins de 36|s|g|sepsis3 sepsisneo2 choctox1 purpuraf1 bactgn1
-apyrexie|Absence de fièvre|apyrétique sans fièvre température normale|s|g|cystite3 cystrecid3 botulisme3 colurinaire3 gale_d3 condyl3 teigne3 itl3 leishcut3 uretrite2 cholera2 vaginose2 candvag2 hydatique2 neurocyst2 lepre2 guillain2 giardiase2 helmint2 hepbchron2 hepcchron2 hpylori2 osteochr2 prostchr2 mycetome2 lemp2 tetanos1 conjonct1 trichomo1 tbgang1 toxocer1 kaposi1
+apyrexie|Absence de fièvre|apyrétique sans fièvre température normale|s|g|cystite3 cystiteh3 cystrecid3 botulisme3 colurinaire3 gale_d3 condyl3 teigne3 itl3 leishcut3 uretrite2 cholera2 vaginose2 candvag2 hydatique2 neurocyst2 lepre2 guillain2 giardiase2 helmint2 hepbchron2 hepcchron2 hpylori2 osteochr2 prostchr2 mycetome2 lemp2 tetanos1 conjonct1 trichomo1 tbgang1 toxocer1 kaposi1
 myalgies|Myalgies|courbatures douleurs musculaires|s|g|grippe3 leptospirose3 dengue3 trichinel3 covid_d2 boutonneuse2 choctox2 fievreq2 typhusm2 palu2 fievrejaune2 fha2 legionellose2 fievrerec2 brucellose2 endocardite1 polio_d1 pyomyo1 hepvirale1 sepsis1 westnile1
 anorexie|Perte d'appétit|anorexie|s|g|hepvirale2 tuberculose2 typhoide2 appendicite2 peritb2 leish1 abcesfoiep1 amibefoie1 gastroent1 mononuc_d1 brucellose1 miliaire_d1
 tuphos|Tuphos (abattement, stupeur)|prostration obnubilation|c|n|typhoide3 typhusm2 boutonneuse1
@@ -118,7 +118,7 @@ ebranl|Douleur à l'ébranlement du foie|hépatalgie|c|d|amibefoie3 abcesfoiep3
 tenesme|Ténesme ou épreintes|faux besoins syndrome rectal|s|d|dysenterie3 colamib3
 occlusion|Arrêt des matières et des gaz|occlusion iléus ballonnement|s|d|peritonite2 peritpost2 appendicite1
 urinefon|Urines foncées, selles décolorées|urines brunes coca-cola|s|d|hepvirale3 angiocholite3 leptospirose1 fasciolose1 palu1
-pollaki|Envies fréquentes d'uriner|pollakiurie impériosité urgenturie|s|u|cystite3 cystrecid3 prostatite2 tburo2 uretrite1 prostchr1
+pollaki|Envies fréquentes d'uriner|pollakiurie impériosité urgenturie|s|u|cystite3 cystiteh3 cystrecid3 prostatite2 tburo2 uretrite1 prostchr1
 hemosper|Sang dans le sperme|hémospermie|s|u|bilharziose2 tburo1 prostchr1
 prostdoul|Prostate douloureuse au toucher rectal|TR|c|u|prostatite3
 metrorr|Saignement vaginal anormal|métrorragies|s|u|endometrite2 igh2 uretrite1
