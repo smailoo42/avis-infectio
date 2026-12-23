@@ -1,4 +1,4 @@
-# Mise à jour mensuelle
+# Mise à jour trimestrielle
 
 Règle absolue : **rien n'arrive sur `main` sans l'accord écrit du propriétaire dans la conversation.** Dès qu'un fichier est sur `main`, les téléphones le téléchargent.
 
