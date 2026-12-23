@@ -1,13 +1,14 @@
 {
- "v": 7,
- "nom": "1.6",
+ "v": 8,
+ "nom": "1.7",
  "date": "2026-12-23",
  "nouveautes": [
-  "393 signes et examens, avec la page « Tous les signes ».",
-  "Doses de l'enfant, préparation des perfusions, prophylaxies.",
-  "Mise à jour automatique quand le téléphone a Internet."
+  "Appels : conduite à tenir complète, avec antibiotique, dose, durée, examens et orientation.",
+  "Le service se propose dès la première lettre.",
+  "Case pour les antibiotiques déjà reçus, le nombre de jours et l'évolution.",
+  "Cases pour le terrain, le rein, les autres traitements, les examens faits et l'antibiogramme."
  ],
  "fichier": "app.html",
- "sha256": "896869030d88cd649ecf96e6018302e7865b39bacbc50c662b9c0d427e5695c3",
- "octets": 623807
+ "sha256": "a24c2ce5db0062e3fb004f2f117c461568b745ac229a81b3058a3d3546807e38",
+ "octets": 674429
 }

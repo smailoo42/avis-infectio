@@ -1,10 +1,11 @@
 {
- "v": 7,
- "nom": "1.6",
+ "v": 8,
+ "nom": "1.7",
  "date": "2026-12-23",
  "nouveautes": [
-  "393 signes et examens, avec la page « Tous les signes ».",
-  "Doses de l'enfant, préparation des perfusions, prophylaxies.",
-  "Mise à jour automatique quand le téléphone a Internet."
+  "Appels : conduite à tenir complète, avec antibiotique, dose, durée, examens et orientation.",
+  "Le service se propose dès la première lettre.",
+  "Case pour les antibiotiques déjà reçus, le nombre de jours et l'évolution.",
+  "Cases pour le terrain, le rein, les autres traitements, les examens faits et l'antibiogramme."
  ]
 }
