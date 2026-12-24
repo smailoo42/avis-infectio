@@ -1,18 +1,16 @@
 {
- "v": 9,
- "nom": "1.8",
- "date": "2026-12-23",
+ "v": 10,
+ "nom": "1.9",
+ "date": "2026-12-24",
  "nouveautes": [
-  "Correction importante : dans les appels, la conduite à tenir affichée avait une réponse de retard. C'est réparé.",
-  "Urines à BLSE : pipéracilline-tazobactam, témocilline ou céfoxitine avant les carbapénèmes.",
-  "Deux nouvelles fiches : cystite et pyélonéphrite de l'homme.",
-  "Endocardite sans germe : schémas SPILF, avec céfazoline, et gentamicine seulement si sepsis.",
-  "Légionellose : durées raccourcies, 3 à 10 jours.",
-  "C. difficile : traitement des récidives.",
-  "Durées corrigées : méningites, abcès du cerveau et du foie, orchite, cholécystite, cathéter, arthrite, phlegmon.",
-  "Nouveau score NEWS2 pour dépister un patient qui s'aggrave."
+  "CORRECTION : la fiche tuberculose affichait la dose de rifampicine du staphylocoque (600 à 1200 mg/j). La bonne dose est 10 mg/kg/j. Même correction dans toutes les formes de tuberculose.",
+  "Pyrazinamide : 25 mg/kg/j.",
+  "Tuberculose : nombre de comprimés combinés selon le poids, d'après le manuel algérien, et suivi.",
+  "Méningite tuberculeuse : dose de corticoïde ajoutée.",
+  "Tuberculose latente : règles du ministère algérien de la Santé.",
+  "Brucellose : streptomycine, formes focalisées, doses de l'enfant, rifampicine à 600-900 mg/j."
  ],
  "fichier": "app.html",
- "sha256": "9184cbf4a7b7e2b85d4c6f060452e241ccf5913b56a54312cda36daf1151365f",
- "octets": 683137
+ "sha256": "ceab80f5fcf6abfbbfe3a583e6d83f298c9b5e5f3ea20530e778cb96e298852d",
+ "octets": 690849
 }

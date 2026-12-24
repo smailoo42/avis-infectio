@@ -40,7 +40,7 @@ tige|100 mg puis 50 mg/12h|Carbapénémase ou Acinetobacter : 200 mg puis 100 mg
 azithro|Azithromycine : 500 mg/24h||S
 clinda|600 mg toutes les 6 à 8 h, ou 900 mg/8h||S
 metro|500 mg/8h, orale ou IV||S
-rifam|600 à 1200 mg/j en 1 ou 2 prises||S
+rifam|Staphylocoque : 600 à 1200 mg/j en 1 ou 2 prises. Tuberculose : 10 mg/kg/j||S
 fosfo|4 g toutes les 6 à 8 h||S
 fosfot|3 g en dose unique. À risque de complication : 3 g à J1, J3 et J5||S
 nitro|100 mg/8h||S
@@ -48,8 +48,8 @@ fusid|500 mg toutes les 8 à 12 h||S
 colis|9 MUI, puis 4,5 MUI/12h||S
 fidaxo|200 mg/12h||S
 inh|4 à 5 mg/kg/j, maximum 300 mg/j||F
-pza|30 mg/kg/j selon le tableau français||F
-emb|15 à 20 mg/kg/j||F
+pza|25 mg/kg/j (20 à 30)||B
+emb|15 mg/kg/j (15 à 20)||B
 strepto|15 mg/kg/j||K
 chlor|Avis d'expert||S
 bedaq|400 mg/j 2 semaines, puis 200 mg 3 fois par semaine||F
@@ -72,7 +72,7 @@ prazi|40 mg/kg en dose unique (bilharziose) ; 5 à 10 mg/kg (ténia)||W
 iverm|200 µg/kg en dose unique, à jeun||W
 antim|20 mg d'antimoine/kg/j pendant 28 à 30 j||W
 `).map(r=>[r[0],{s:r[1],h:r[2],o:r[3]}]));
-const PSN={I:'SPILF, fiches 2025-2026',S:'SPILF, SFPT et CA-SFM 2025',E:'ESC 2023',M:'SPILF, méningites 2018',A:'AP-HP Nord 2025',F:'OMEDIT 2026',U:'Northwestern 2026',W:'OMS, MSF ou CDC',N:'NIH, infections opportunistes',R:'revues récentes',H:'HAS et SPILF 2025',K:'dose usuelle NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
+const PSN={L:'Instruction algérienne, tuberculose latente',B:'Manuel algérien antituberculeux 2011',I:'SPILF, fiches 2025-2026',S:'SPILF, SFPT et CA-SFM 2025',E:'ESC 2023',M:'SPILF, méningites 2018',A:'AP-HP Nord 2025',F:'OMEDIT 2026',U:'Northwestern 2026',W:'OMS, MSF ou CDC',N:'NIH, infections opportunistes',R:'revues récentes',H:'HAS et SPILF 2025',K:'dose usuelle NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
 // DOSES PAR SITE : méninges et cerveau (M), valves (E)
 const PSITE={M:{c3g:['Céfotaxime : 50 mg/kg, puis 300 mg/kg/j en 4 perfusions ou en continu. Ou ceftriaxone : 100 mg/kg/j en 1 ou 2 perfusions','M'],amox:['200 mg/kg/j en 4 à 6 perfusions, ou en continu','M'],genta:['5 mg/kg/j en une injection, 5 jours','M'],mero:['2 g/8h','M'],vanco:['30 mg/kg en 1 h, puis 40 à 60 mg/kg/j en continu','M'],sxt:['Triméthoprime 10 à 20 mg/kg/j en 4 perfusions','M'],aciclo:['Aciclovir IV : 10 mg/kg/8h','A'],cloxa:['200 mg/kg/j en 6 perfusions, ou en continu (haut de la fourchette)','S'],cefaz:['Passe mal dans le cerveau : avis avant de l\'utiliser ici','K']},
 E:{amox:['200 mg/kg/j IV en 4 à 6 fois','E'],c3g:['Ceftriaxone : 4 g/j en 2 fois','E'],cloxa:['12 g/j IV en 4 à 6 fois','E'],cefaz:['100 mg/kg/j IV en 3 fois ou en continu après 2 g','I'],genta:['Départ, seulement si sepsis : 5 mg/kg/j en une injection. Ensuite, selon le germe : 3 mg/kg/j, maximum 240 mg/j, 2 semaines','I'],vanco:['30 mg/kg/j en 2 fois, à adapter au dosage','E'],dapto:['10 mg/kg/j en une fois','E'],rifam:['900 à 1200 mg/j en 2 ou 3 fois','E']}};
@@ -126,7 +126,6 @@ endocardite#6.amox|100 à 200 mg/kg/j en 4 à 6 fois|E
 endocardite#6.c3g|Ceftriaxone : 2 g/j en une fois|E
 hemocneg_d#0.doxy|100 mg/12h, avec hydroxychloroquine 200 mg/8h|K
 hemocneg_d#1.genta|3 mg/kg/j|K
-hemocneg_d#2.genta|5 mg/kg/j|K
 fievreq#1.doxy|100 mg/12h, avec hydroxychloroquine 200 mg/8h : avis spécialisé|K
 neurosyph.penig|4 MUI toutes les 4 à 6 h|S
 neurosyph.c3g|Ceftriaxone : 1 à 2 g/24h|S
@@ -173,7 +172,6 @@ mntpoum.emb|15 mg/kg/j|K
 mntpoum.rifam|10 mg/kg/j, maximum 600 mg|K
 lepre.rifam|600 mg une fois par mois, avec clofazimine et dapsone selon le programme|K
 tbmdr.linez|600 mg/24h|K
-itl.inh|5 mg/kg/j, maximum 300 mg|F
 herpesgen.aciclo|Valaciclovir : 500 mg/12h, 5 à 10 j. Récidive : 2 g/12h un jour|A
 zona#0.aciclo|Valaciclovir : 1 g/8h pendant 7 j|U
 zona#1.aciclo|Aciclovir IV : 10 mg/kg/8h|U
@@ -214,12 +212,61 @@ typhoide.c3g|Ceftriaxone : 2 g/24h|S
 griffechat.azithro|500 mg à J1, puis 250 mg/j jusqu'à J5|K
 lyme.c3g|Ceftriaxone : 2 g/24h|S
 whipple.c3g|Ceftriaxone : 2 g/24h|S
+tuberculose.inh|5 mg/kg/j (4 à 6)|B
+tuberculose.rifam|10 mg/kg/j (8 à 12)|B
+tuberculose.pza|25 mg/kg/j (20 à 30), 2 mois|B
+tuberculose.emb|15 mg/kg/j (15 à 20), 2 mois|B
+miliaire_d.inh|5 mg/kg/j (4 à 6)|B
+miliaire_d.rifam|10 mg/kg/j (8 à 12)|B
+miliaire_d.pza|25 mg/kg/j (20 à 30), 2 mois|B
+miliaire_d.emb|15 mg/kg/j (15 à 20), 2 mois|B
+pleuretb.inh|5 mg/kg/j (4 à 6)|B
+pleuretb.rifam|10 mg/kg/j (8 à 12)|B
+pleuretb.pza|25 mg/kg/j (20 à 30), 2 mois|B
+pleuretb.emb|15 mg/kg/j (15 à 20), 2 mois|B
+peritb.inh|5 mg/kg/j (4 à 6)|B
+peritb.rifam|10 mg/kg/j (8 à 12)|B
+peritb.pza|25 mg/kg/j (20 à 30), 2 mois|B
+peritb.emb|15 mg/kg/j (15 à 20), 2 mois|B
+tburo.inh|5 mg/kg/j (4 à 6)|B
+tburo.rifam|10 mg/kg/j (8 à 12)|B
+tburo.pza|25 mg/kg/j (20 à 30), 2 mois|B
+tburo.emb|15 mg/kg/j (15 à 20), 2 mois|B
+mening_tb.inh|5 mg/kg/j (4 à 6)|B
+mening_tb.rifam|10 mg/kg/j (8 à 12)|B
+mening_tb.pza|25 mg/kg/j (20 à 30), 2 mois|B
+mening_tb.emb|15 mg/kg/j (15 à 20), 2 mois|B
+pericard.inh|5 mg/kg/j (4 à 6)|B
+pericard.rifam|10 mg/kg/j (8 à 12)|B
+pericard.pza|25 mg/kg/j (20 à 30), 2 mois|B
+pericard.emb|15 mg/kg/j (15 à 20), 2 mois|B
+pott.inh|5 mg/kg/j (4 à 6)|B
+pott.rifam|10 mg/kg/j (8 à 12)|B
+pott.pza|25 mg/kg/j (20 à 30), 2 mois|B
+pott.emb|15 mg/kg/j (15 à 20), 2 mois|B
+tbgang.inh|5 mg/kg/j (4 à 6)|B
+tbgang.rifam|10 mg/kg/j (8 à 12)|B
+tbgang.pza|25 mg/kg/j (20 à 30), 2 mois|B
+tbgang.emb|15 mg/kg/j (15 à 20), 2 mois|B
+tbosseuse.inh|5 mg/kg/j (4 à 6)|B
+tbosseuse.rifam|10 mg/kg/j (8 à 12)|B
+tbosseuse.pza|25 mg/kg/j (20 à 30), 2 mois|B
+tbosseuse.emb|15 mg/kg/j (15 à 20), 2 mois|B
+itl.inh|5 mg/kg/j|L
+itl.rifam|10 mg/kg/j, 3 mois|L
+brucellose.rifam|600 à 900 mg/j en une prise|W
+brucellose.doxy|100 mg/12h|W
+brucellose.genta|5 mg/kg/j en une injection, 2 semaines|W
+sacroil#0.rifam|600 à 900 mg/j en une prise|W
+sacroil#0.doxy|100 mg/12h|W
+sacroil#0.genta|5 mg/kg/j en une injection, 2 semaines|W
+neurobruc.rifam|600 à 900 mg/j en une prise|W
+neurobruc.doxy|100 mg/12h|W
+hemocneg_d#2.rifam|600 à 900 mg/j en une prise|W
+hemocneg_d#2.doxy|100 mg/12h|W
+hemocneg_d#2.genta|5 mg/kg/j en une injection, 2 semaines|W
+brucellose.strepto|1 g/j IM en une injection, 2 semaines|W
 neurobruc.c3g|Ceftriaxone : 2 g/12h|K
-brucellose.genta|5 mg/kg/j en une injection|K
-brucellose.rifam|600 à 900 mg/j|K
-brucellose.doxy|100 mg/12h, 6 semaines|K
-sacroil#0.genta|5 mg/kg/j en une injection|K
-sacroil#0.rifam|600 à 900 mg/j|K
 tularemie.genta|5 mg/kg/j en une injection|K
 peste.genta|5 mg/kg/j en une injection|K
 charbon.cipro|500 mg/12h, orale|S
@@ -244,4 +291,4 @@ infcath.cefep|1 à 2 g/8h|A
 neutrofeb.cefep|1 à 2 g/8h, plutôt 2 g|A
 `).map(r=>[r[0],[r[1],r[2]]]));
 // Traitements associés qui ne sont pas des anti-infectieux
-const PLUS={meningite:'Dexaméthasone : 10 mg IV/6h pendant 4 jours, avant ou avec la première dose. À arrêter si Listeria.',pneumocystose:'Si PaO2 inférieure à 70 mmHg : prednisone 40 mg/12h J1 à J5, 40 mg/24h J6 à J10, 20 mg/24h J11 à J21.',toxocer:'Schéma de référence : pyriméthamine 200 mg, puis 50 à 75 mg/j, sulfadiazine 1 à 1,5 g/6h et acide folinique 10 à 25 mg/j.'};
+const PLUS={mening_tb:'Corticoïde dès le début : dexaméthasone 0,4 mg/kg/j IV, puis dose dégressive, 6 à 8 semaines au total.',pericard:'Péricardite tuberculeuse : corticoïde à discuter avec le cardiologue.',miliaire_d:'Corticoïde si miliaire avec hypoxie, ou si méningite.',meningite:'Dexaméthasone : 10 mg IV/6h pendant 4 jours, avant ou avec la première dose. À arrêter si Listeria.',pneumocystose:'Si PaO2 inférieure à 70 mmHg : prednisone 40 mg/12h J1 à J5, 40 mg/24h J6 à J10, 20 mg/24h J11 à J21.',toxocer:'Schéma de référence : pyriméthamine 200 mg, puis 50 à 75 mg/j, sulfadiazine 1 à 1,5 g/6h et acide folinique 10 à 25 mg/j.'};

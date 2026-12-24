@@ -1,5 +1,5 @@
 // DOSES DE L'ENFANT (1 mois et plus) : médicament | nom | usage | voie | mg/kg/j bas | haut | prises | plafond mg/j (0 = non donné) | âge min (mois) | âge max (mois, 0 = sans) | durée ou note | source | maladies
-const PEDS={G:'GPIP, guide pédiatrique 2024',S:'SURFAST, hôpitaux d\'Île-de-France 2026',K:'NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
+const PEDS={W:'MSF, guide clinique',G:'GPIP, guide pédiatrique 2024',S:'SURFAST, hôpitaux d\'Île-de-France 2026',K:'NON VÉRIFIÉE dans mes sources : confirmer au RCP'};
 const PED=lines(`
 amox|Amoxicilline|Otite, sinusite|orale|80|100|2|3000|1|0|Otite : 10 j avant 2 ans, 5 j après. Sinusite : 10 j|G|otite sinusite
 amox|Amoxicilline|Pneumonie|orale|80|100|2|3000|1|0|5 j|G|pac
@@ -55,10 +55,14 @@ cipro|Ciprofloxacine|Germe résistant, sur avis|IV en 60 min|30|30|2-3|1200|1|0|
 levo|Lévofloxacine|6 mois à 5 ans, sur avis|orale ou IV|20|20|2|0|6|60|Avis spécialisé|S|
 levo|Lévofloxacine|Plus de 5 ans, sur avis|orale ou IV|10|10|1|0|60|0|Avis spécialisé|S|
 aciclo|Aciclovir|Encéphalite herpétique, 3 mois à 12 ans|IV en 1 h|30|45|3|0|3|144|14 à 21 j. Hydrater|K|encephherp
-inh|Isoniazide|Tuberculose|orale|10|10|1|300|3|0|Fourchette OMS de 7 à 15 mg/kg/j. Vitamine B6|K|tuberculose pleuretb mening_tb miliaire_d itl
-rifam|Rifampicine|Tuberculose|orale|15|15|1|600|3|0|Fourchette OMS de 10 à 20 mg/kg/j|K|tuberculose pleuretb mening_tb miliaire_d
-pza|Pyrazinamide|Tuberculose|orale|35|35|1|0|3|0|Fourchette OMS de 30 à 40 mg/kg/j. 2 mois|K|tuberculose pleuretb mening_tb miliaire_d
-emb|Éthambutol|Tuberculose|orale|20|20|1|0|3|0|Fourchette OMS de 15 à 25 mg/kg/j. Vision|K|tuberculose pleuretb mening_tb miliaire_d
+inh|Isoniazide|Tuberculose|orale|10|10|1|300|3|0|Fourchette OMS de 7 à 15 mg/kg/j. Vitamine B6. Méninges ou os : 12 mois au total|K|tuberculose miliaire_d pleuretb peritb tburo mening_tb pericard pott tbgang tbosseuse itl
+rifam|Rifampicine|Tuberculose|orale|15|15|1|600|3|0|Fourchette OMS de 10 à 20 mg/kg/j|K|tuberculose miliaire_d pleuretb peritb tburo mening_tb pericard pott tbgang tbosseuse
+pza|Pyrazinamide|Tuberculose|orale|35|35|1|0|3|0|Fourchette OMS de 30 à 40 mg/kg/j. 2 mois|K|tuberculose miliaire_d pleuretb peritb tburo mening_tb pericard pott tbgang tbosseuse
+emb|Éthambutol|Tuberculose|orale|20|20|1|0|3|0|Fourchette OMS de 15 à 25 mg/kg/j. Vision|K|tuberculose miliaire_d pleuretb peritb tburo mening_tb pericard pott tbgang tbosseuse
+sxt|Cotrimoxazole (dose en sulfaméthoxazole)|Brucellose avant 8 ans, avec rifampicine ou gentamicine|orale|40|40|2|1600|2|96|6 semaines|W|brucellose sacroil
+doxy|Doxycycline|Brucellose à partir de 8 ans, avec rifampicine ou gentamicine|orale|4|4|2|200|96|0|6 semaines|W|brucellose sacroil
+rifam|Rifampicine|Brucellose, toujours en association|orale|15|20|1|600|2|0|6 semaines|W|brucellose sacroil
+genta|Gentamicine|Brucellose, toujours en association|IM|5|5|1|0|2|0|2 semaines|W|brucellose sacroil
 `);
 // Suspensions buvables de la nomenclature algérienne : mg par mL
 const SIR={'Amoxicilline':[['125 mg/5 mL',25],['250 mg/5 mL',50],['500 mg/5 mL',100]],'Amoxicilline-acide clavulanique (dose en amoxicilline)':[['100 mg/12,5 mg par mL',100],['400 mg/57 mg par 5 mL',80],['600 mg/42,9 mg par 5 mL',120]],'Céfalexine':[['125 mg/5 mL',25],['250 mg/5 mL',50]],'Céfixime':[['40 mg/5 mL',8],['100 mg/5 mL',20]],'Cefpodoxime':[['40 mg/5 mL',8]],'Azithromycine':[['200 mg/5 mL',40]],'Clarithromycine':[['125 mg/5 mL',25],['250 mg/5 mL',50]],'Cotrimoxazole (dose en sulfaméthoxazole)':[['200 mg/40 mg par 5 mL',40]],'Métronidazole':[['125 mg/5 mL',25]]};
