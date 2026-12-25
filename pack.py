@@ -11,6 +11,8 @@ s=re.sub(r'\n:root\[data-theme=light\][^\n]*','',s)
 V=json.load(open(d+'version.json'));js='window.AVIS_VER='+json.dumps(V,ensure_ascii=False).replace('</','<\\/')+';\n'+open(d+'maj.js').read()+'\n</script><script>\n'+open(d+'local.js').read()
 def inl(m):return '<script>\n'+open(d+m[1]).read().replace('</script','<\\/script')+'\n</script>'
 s=re.sub(r'<script src="(\w+\.js)"></script>',inl,s)
+IM={f[:-5]:'data:image/webp;base64,'+base64.b64encode(open(d+'img/'+f,'rb').read()).decode() for f in sorted(os.listdir(d+'img')) if f.endswith('.webp')}
+js='window.GIMG='+json.dumps(IM)+';\n'+js
 s=s.replace('<title>','<script>\n'+js+'\n</script>\n<title>',1)
 assert 'light-dark' not in s and not re.search(r'(src|href)="https?:',s)
 b=s.encode();open(R+'/app.html','wb').write(b)

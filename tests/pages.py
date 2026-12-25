@@ -6,7 +6,7 @@ with P() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':380,'height':800});c.route('**/fonts.g*',lambda r:r.abort());g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
     g.goto('file://'+R+'/app.html');g.wait_for_timeout(400);print('init',er)
     go=lambda h,w=20:(g.evaluate(f"location.hash='{h}'"),g.wait_for_timeout(w))
-    ids=g.evaluate("[...D.map(r=>'inf-'+r[0]),...A.map(r=>'ab-'+r[0]),...VIH.map(e=>'vih-'+e.id),...PRO.map(e=>'prophylaxie-'+e.id),...EXB.map(e=>'examen-'+e.id),...G.map(e=>'germe-'+e[0]),...COURS.map(c=>'cours-'+c.id),...G.map(e=>'portrait-'+e[0]),'cours','portraits','vih','marques','outils','sources','sepsis','examens','signes','majs','pediatrie','perfusions','prophylaxies']")
+    ids=g.evaluate("[...D.map(r=>'inf-'+r[0]),...A.map(r=>'ab-'+r[0]),...VIH.map(e=>'vih-'+e.id),...PRO.map(e=>'prophylaxie-'+e.id),...EXB.map(e=>'examen-'+e.id),...G.map(e=>'germe-'+e[0]),...COURS.map(c=>'cours-'+c.id),...Object.keys(GTY).map(k=>'portrait-'+k),'cours','portraits','vih','marques','outils','sources','sepsis','examens','signes','majs','pediatrie','perfusions','prophylaxies']")
     bad=[]
     dis=set(g.evaluate("D.map(r=>r[0])"));med=set(g.evaluate("A.map(r=>r[0])"))
     print('ref',g.evaluate("[...new Set(PED.flatMap(r=>r[12].split(' ')))].filter(x=>x&&!D.some(d=>d[0]==x))"),g.evaluate("[...PED,...PF,...PC].map(r=>r[0]).filter(x=>!A.some(a=>a[0]==x))"),g.evaluate("Object.keys(PRL).filter(x=>!D.some(d=>d[0]==x)||!PRO.some(e=>e.id==PRL[x]))"))

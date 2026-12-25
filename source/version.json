@@ -1,11 +1,12 @@
 {
- "v": 12,
- "nom": "2.1",
+ "v": 13,
+ "nom": "2.2",
  "date": "2026-12-25",
  "nouveautes": [
-  "Nouveau : 26 cours complets, un par type d'infection, avec tableaux, pièges et doses à la fin. Dans Maladies, onglet « Cours complets ».",
-  "Nouveau : cartes illustrées des germes. Le dessin en haut ; en bas, le type, les antibiotiques et les maladies. Touche « ? » pour l'explication, glisse pour changer de germe.",
-  "Quiz de spectre : chaque réponse est expliquée, avec la raison pour laquelle l'antibiotique marche ou non.",
-  "Ces textes n'ont pas été relus par un infectiologue : à valider avec ton senior."
+  "Cartes des germes refaites : dessins en 3D, un seul fond pour le dessin et le texte.",
+  "177 germes au lieu de 102 : bactéries, virus, champignons et parasites, tous visibles dès l'ouverture, avec une recherche.",
+  "Glisse à gauche ou à droite, ou touche les flèches, pour passer d'un germe à l'autre sans t'arrêter.",
+  "Le type est écrit clairement : bactérie, virus, champignon ou parasite, avec la forme.",
+  "Mise à jour plus lourde que d'habitude, à cause des images. Textes non relus par un infectiologue."
  ]
 }
