@@ -1,14 +1,14 @@
 {
- "v": 11,
- "nom": "2.0",
+ "v": 12,
+ "nom": "2.1",
  "date": "2026-12-25",
  "nouveautes": [
-  "Nouveau : carte « Partir des signes ». Choisis un signe, suis les lignes : autres signes, biologie avec tes chiffres, prélèvements, scanner, diagnostic, antibiogramme, conduite à tenir.",
-  "Nouveau : carte « Antibiotique suivant ». Le patient ne répond pas, ou le germe est résistant : que donner après, et pourquoi.",
-  "Une petite explication sous chaque choix, et une alerte rouge en cas d'urgence.",
-  "Les deux cartes sont à l'accueil et dans Outils. Elles n'ont pas été relues par un infectiologue : à valider avec ton senior."
+  "Nouveau : 26 cours complets, un par type d'infection, avec tableaux, pièges et doses à la fin. Dans Maladies, onglet « Cours complets ».",
+  "Nouveau : cartes illustrées des germes. Le dessin en haut ; en bas, le type, les antibiotiques et les maladies. Touche « ? » pour l'explication, glisse pour changer de germe.",
+  "Quiz de spectre : chaque réponse est expliquée, avec la raison pour laquelle l'antibiotique marche ou non.",
+  "Ces textes n'ont pas été relus par un infectiologue : à valider avec ton senior."
  ],
  "fichier": "app.html",
- "sha256": "51f805da3a4ee38ad5319322a538f8abd0513538aa6188764f7a096582a096d5",
- "octets": 721166
+ "sha256": "630086ed94b30a04e780575758dbd8f9199791f50b927a8711efdb57dee8b30f",
+ "octets": 923093
 }
