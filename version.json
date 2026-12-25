@@ -1,15 +1,15 @@
 {
- "v": 13,
- "nom": "2.2",
+ "v": 14,
+ "nom": "2.2.1",
  "date": "2026-12-25",
  "nouveautes": [
   "Cartes des germes refaites : dessins en 3D, un seul fond pour le dessin et le texte.",
   "177 germes au lieu de 102 : bactéries, virus, champignons et parasites, tous visibles dès l'ouverture, avec une recherche.",
   "Glisse à gauche ou à droite, ou touche les flèches, pour passer d'un germe à l'autre sans t'arrêter.",
   "Le type est écrit clairement : bactérie, virus, champignon ou parasite, avec la forme.",
-  "Mise à jour plus lourde que d'habitude, à cause des images. Textes non relus par un infectiologue."
+  "Images allégées pour que la mise à jour tienne dans le téléphone. Textes non relus par un infectiologue."
  ],
  "fichier": "app.html",
- "sha256": "dddbeac68b4e84cee68a13af11e04f55194eaa349f23f10e7f3a5892af6d37ff",
- "octets": 6554292
+ "sha256": "a3ac4887aa58833de237504777048ec26c57fe162cc19403c6dd1d18e4caee07",
+ "octets": 4099256
 }

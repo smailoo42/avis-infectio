@@ -20,7 +20,8 @@ var j=await(await F(B+'version.json?t='+Date.now())).json();M.dernier=Date.now()
 if(!(j.v>V.v)){M.etat='Tu as la dernière version.';return null}
 if(+g('bad')==j.v&&!force){M.etat='La version '+j.nom+' n\'a pas démarré sur ce téléphone.';return null}
 var t=await(await F(B+j.fichier+'?v='+j.v)).text();if(j.sha256!=sha(t)){M.etat='Fichier reçu incomplet : ignoré. Réessaie plus tard.';return null}
-if(!(s('html',t)&&s('info',JSON.stringify(j)))){s('html',null);s('info',null);M.etat='Pas assez de place dans le téléphone.';return null}
+if(!s('html',t)){M.etat='Pas assez de place dans le téléphone. Ta version actuelle est gardée.';return null}
+if(!s('info',JSON.stringify(j))){s('html',null);s('info',null);M.etat='Pas assez de place dans le téléphone.';return null}
 s('bad',null);M.prete=j;M.etat='Version '+j.nom+' téléchargée.';return j}catch(e){M.etat=e&&e.lent?'Connexion trop lente. Réessaie plus tard.':'Pas de connexion, ou service indisponible. L\'app continue sans Internet.';return null}},
 appliquer:function(){location.reload()},
 origine:function(){s('html',null);s('info',null);s('essai',null);s('bad',V.v);M.regler(false);location.reload()},maj:!!window.AVIS_LANCE};

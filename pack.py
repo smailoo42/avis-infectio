@@ -15,6 +15,7 @@ IM={f[:-5]:'data:image/webp;base64,'+base64.b64encode(open(d+'img/'+f,'rb').read
 js='window.GIMG='+json.dumps(IM)+';\n'+js
 s=s.replace('<title>','<script>\n'+js+'\n</script>\n<title>',1)
 assert 'light-dark' not in s and not re.search(r'(src|href)="https?:',s)
+assert len(s)<4_300_000,'trop lourd : la mémoire du téléphone (localStorage) accepte environ 5,2 millions de caractères'
 b=s.encode();open(R+'/app.html','wb').write(b)
 json.dump({**V,'fichier':'app.html','sha256':hashlib.sha256(b).hexdigest(),'octets':len(b)},open(R+'/version.json','w'),ensure_ascii=False,indent=1)
 print('version',V['nom'],len(b)//1024,'Ko')

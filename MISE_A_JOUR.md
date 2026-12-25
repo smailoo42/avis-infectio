@@ -25,3 +25,5 @@ Phrases courtes et simples, en français. Le propriétaire lit sur son télépho
 - Ne jamais mettre ici : clé de signature Android, notes, avis, nom de patient.
 - Le fichier Android n'est à refaire que si `android/` change. Il doit être signé avec la clé que garde le propriétaire, sinon il ne s'installe pas par-dessus l'ancien.
 - Dose normale de l'adulte affichée par défaut ; adaptation au rein seulement à la demande ; toujours donner la dose, pas seulement la durée ; marques algériennes ; signaler « non vérifié » quand c'est le cas.
+
+- **Poids** : `app.html` doit rester sous 4,3 millions de caractères, sinon le téléphone refuse la mise à jour (`python3 tests/maj.py` le simule). À lancer avant chaque envoi.
