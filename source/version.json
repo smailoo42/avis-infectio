@@ -1,13 +1,11 @@
 {
- "v": 10,
- "nom": "1.9",
- "date": "2026-12-24",
+ "v": 11,
+ "nom": "2.0",
+ "date": "2026-12-25",
  "nouveautes": [
-  "CORRECTION : la fiche tuberculose affichait la dose de rifampicine du staphylocoque (600 à 1200 mg/j). La bonne dose est 10 mg/kg/j. Même correction dans toutes les formes de tuberculose.",
-  "Pyrazinamide : 25 mg/kg/j.",
-  "Tuberculose : nombre de comprimés combinés selon le poids, d'après le manuel algérien, et suivi.",
-  "Méningite tuberculeuse : dose de corticoïde ajoutée.",
-  "Tuberculose latente : règles du ministère algérien de la Santé.",
-  "Brucellose : streptomycine, formes focalisées, doses de l'enfant, rifampicine à 600-900 mg/j."
+  "Nouveau : carte « Partir des signes ». Choisis un signe, suis les lignes : autres signes, biologie avec tes chiffres, prélèvements, scanner, diagnostic, antibiogramme, conduite à tenir.",
+  "Nouveau : carte « Antibiotique suivant ». Le patient ne répond pas, ou le germe est résistant : que donner après, et pourquoi.",
+  "Une petite explication sous chaque choix, et une alerte rouge en cas d'urgence.",
+  "Les deux cartes sont à l'accueil et dans Outils. Elles n'ont pas été relues par un infectiologue : à valider avec ton senior."
  ]
 }

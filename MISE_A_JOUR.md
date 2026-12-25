@@ -16,7 +16,7 @@ Phrases courtes et simples, en français. Le propriétaire lit sur son télépho
 ## 3. Après l'accord seulement
 1. Modifier les fichiers de `source/` (lignes séparées par `|`, format décrit en tête de chaque fichier).
 2. `source/version.json` : `v` + 1, `nom`, `date`, `nouveautes` (phrases simples, une par changement).
-3. `python3 pack.py`, puis `python3 tests/pages.py` et `node tests/cas.js` et `python3 tests/appels.py fuzz` (plusieurs minutes). Tout doit passer.
+3. `python3 pack.py`, puis `python3 tests/pages.py` et `node tests/cas.js` et `python3 tests/appels.py fuzz` (plusieurs minutes) et `python3 tests/cartes.py`. Tout doit passer.
 4. Pousser sur `main` : `source/`, `app.html`, `version.json` ensemble.
 5. Vérifier que l'empreinte du fichier en ligne est la bonne.
 6. Mettre à jour la version en ligne (artifact « Avis Infectio » du propriétaire) avec les fichiers changés de `source/`, sauf `local.js`, `maj.js` et `version.json`.
