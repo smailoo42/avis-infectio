@@ -1,15 +1,14 @@
 {
- "v": 14,
- "nom": "2.2.1",
- "date": "2026-12-25",
+ "v": 15,
+ "nom": "2.3.0",
+ "date": "2026-12-28",
  "nouveautes": [
-  "Cartes des germes refaites : dessins en 3D, un seul fond pour le dessin et le texte.",
-  "177 germes au lieu de 102 : bactéries, virus, champignons et parasites, tous visibles dès l'ouverture, avec une recherche.",
-  "Glisse à gauche ou à droite, ou touche les flèches, pour passer d'un germe à l'autre sans t'arrêter.",
-  "Le type est écrit clairement : bactérie, virus, champignon ou parasite, avec la forme.",
-  "Images allégées pour que la mise à jour tienne dans le téléphone. Textes non relus par un infectiologue."
+  "Nouvelle page « Faut-il traiter ? » dans Outils : GB, CRP, procalcitonine, lactates, température et signes cliniques, lus ensemble.",
+  "Elle propose une conduite : antibiotique dans l'heure, bilan rapide, confirmer d'abord, ou pas d'antibiotique d'emblée.",
+  "Repères ajoutés : taux de GB sans infection, CRP élevée sans infection, foyers à chercher sans fièvre.",
+  "Règles de décision non relues par un infectiologue : à valider avec le senior."
  ],
  "fichier": "app.html",
- "sha256": "a3ac4887aa58833de237504777048ec26c57fe162cc19403c6dd1d18e4caee07",
- "octets": 4099256
+ "sha256": "3c38965ff3a44f7713754a7f0fb6ed9fe4397eed77be7f4b9528e9f786102705",
+ "octets": 4116318
 }
