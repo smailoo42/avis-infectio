@@ -1,10 +1,12 @@
 {
- "v": 17,
- "nom": "2.4.1",
+ "v": 18,
+ "nom": "2.5.0",
  "date": "2026-12-29",
  "nouveautes": [
-  "Les anciennes marques algériennes sont reconnues : Fortum, Claforan, Rocéphine, Bactrim, Tienam, Oflocet et environ 300 autres. L'application dit que la marque est ancienne et montre celles d'aujourd'hui.",
-  "La recherche accepte les fautes d'écriture : « seftazidi » trouve la ceftazidime.",
-  "Liste des anciennes marques non complète, surtout pour l'amoxicilline et le métronidazole."
+  "Nouvel outil « Feuille de traitement » : choisis une maladie ou un médicament, entre le poids, et la feuille se remplit avec les doses, la dilution, la durée et la surveillance.",
+  "S'il y a un doute, elle écrit « DOSE À CHOISIR » ou « VOIE À CHOISIR » : complète avant de recopier.",
+  "« Relire une dose » : compare une dose déjà écrite avec le poids du patient.",
+  "Cinq modèles déjà remplis : méningo-encéphalite, pneumocystose, Pseudomonas, tuberculose, douleur et fièvre.",
+  "Les surveillances viennent de connaissances générales : à vérifier au RCP."
  ]
 }
