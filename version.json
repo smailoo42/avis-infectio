@@ -1,16 +1,13 @@
 {
- "v": 16,
- "nom": "2.4.0",
+ "v": 17,
+ "nom": "2.4.1",
  "date": "2026-12-29",
  "nouveautes": [
-  "Nouvel onglet « Doses Algérie » dans Antibio : 108 molécules, dose adulte de chacune, forte dose, nombre de comprimés ou de flacons, marques et source.",
-  "Si tu entres le poids du patient, les doses en mg/kg sont calculées.",
-  "8 molécules ajoutées : nitroxoline, lymécycline, céfradine, ceftizoxime, ribavirine, daclatasvir, létermovir, pyrantel.",
-  "Amphotéricine B corrigée : forme classique 0,7 à 1 mg/kg, forme liposomale 3 mg/kg. Ne jamais les confondre.",
-  "Amikacine, valaciclovir et névirapine : disponibilité incertaine, à demander à la pharmacie.",
-  "Les lignes « Attention » viennent en grande partie de connaissances générales : à vérifier au RCP."
+  "Les anciennes marques algériennes sont reconnues : Fortum, Claforan, Rocéphine, Bactrim, Tienam, Oflocet et environ 300 autres. L'application dit que la marque est ancienne et montre celles d'aujourd'hui.",
+  "La recherche accepte les fautes d'écriture : « seftazidi » trouve la ceftazidime.",
+  "Liste des anciennes marques non complète, surtout pour l'amoxicilline et le métronidazole."
  ],
  "fichier": "app.html",
- "sha256": "6753b2346e4df20055253fd0b025180b398f6ae6b00f56e312bd9c7d366c6151",
- "octets": 4142513
+ "sha256": "71fa198a4d75aa68326ca48134793d53cc7924e4cc69250ed7dc5bf542bb49b2",
+ "octets": 4156661
 }
