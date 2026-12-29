@@ -56,15 +56,15 @@ bedaq|400 mg/j 2 semaines, puis 200 mg 3 fois par semaine||F
 fluco|800 mg à J1, puis 400 mg/24h (infection invasive)||A
 vorico|Voriconazole IV : 6 mg/kg/12h 2 doses, puis 4 mg/kg/12h ; orale : 200 mg/12h. Isavuconazole : 200 mg/8h pendant 48 h, puis 200 mg/24h||R
 echino|Caspofungine : 70 mg à J1, puis 50 mg/24h (70 mg si plus de 80 kg). Micafungine : 100 mg/24h||A
-ampho|3 mg/kg/24h (forme liposomale)||R
+ampho|Forme LIPOSOMALE seulement : 3 mg/kg/24h. Forme CLASSIQUE (Fungizone) : 0,7 à 1 mg/kg/24h, jamais plus||R
 flucyt|25 mg/kg/6h||N
-terbi|250 mg/24h||K
+terbi|250 mg/24h||T
 aciclo|Aciclovir IV : 10 mg/kg/8h si grave, 5 mg/kg/8h si cutanéomuqueux. Valaciclovir : 1 g/8h||U
 gancic|Ganciclovir IV : 5 mg/kg/12h. Valganciclovir : 900 mg/12h||U
 oselta|75 mg/12h pendant 5 j||A
 arv|1 comprimé par jour : dolutégravir 50 mg, lamivudine 300 mg, ténofovir 300 mg||W
-tenof|Ténofovir : 245 mg/24h, ou entécavir : 0,5 mg/24h||K
-sofo|400/100 mg : 1 comprimé par jour||K
+tenof|Ténofovir disoproxil : 245 mg/24h (comprimé dit de 300 mg), ou ténofovir alafénamide : 25 mg/24h, ou entécavir : 0,5 mg/24h (1 mg si cirrhose décompensée ou résistance à la lamivudine)||D
+sofo|Sofosbuvir-velpatasvir 400/100 mg : 1 comprimé par jour, 12 semaines||W
 artes|2,4 mg/kg IV à H0, H12, H24, puis toutes les 24 h||W
 act|Artéméther-luméfantrine : 80/480 mg à H0, H8, H24, H36, H48 et H60, au repas||A
 albend|400 mg, une ou deux fois par jour selon le parasite||W
