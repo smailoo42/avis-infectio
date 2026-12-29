@@ -588,3 +588,44 @@ inhR|inh|Isoniazide|k5:50:200|/24h|per os, à jeun||
 pzaR|pza|Pyrazinamide|k30:100|/48h|per os||2 mois
 embR|emb|Éthambutol|k10:100|/24h|per os||2 mois
 `).map(r=>[r[0],r])));RN0.push('inhR','pzaR','embR');
+// INJECTION DIRECTE possible (perfusions.js, OMEDIT Centre-Val de Loire 2024) : médicament | dose maximale par injection (mg) | volume par gramme (cc) | volume minimal | solvant | durée
+const DVD=Object.fromEntries(lines(`
+ctx1 ctx2|2000|5|4|d'eau PPI|3 à 5 min
+cro1 cro2 cro4|2000|10|10|d'eau PPI (solvant IV fourni)|5 min
+amoxiv amoxM amoxE|1000|20|10|d'eau PPI|3 à 4 min
+cefaz cefazE|2000|5|10|d'eau PPI|3 à 5 min
+cefta1 cefta2|2000|5|10|d'eau PPI|5 min
+fep1 fep2|2000|5|10|d'eau PPI|3 à 5 min
+temo|2000|10|10|d'eau PPI|3 à 4 min
+mero1|1000|20|10|d'eau PPI|5 min
+dapto|1000|20|7|de NaCl 0,9 %|2 min
+`).flatMap(r=>r[0].split(' ').map(c=>[c,r])));
+const JAM=/^(amik|vanco|clinda|sxt|aciclo|gancic|ampho|azithro|vorico|echino)$/;
+// Urgences où la première dose n'attend pas un test
+const NTST='meningite meningnoso purpuraf sepsis neutrofeb asplenique epiglottite necrosante gazgang choctox empyemesd abcescer'.split(' ');
+// POURQUOI diluer : médicament ou code | raison | V = vérifié en ligne (RCP, notice, OMEDIT, MSF), K = connaissances générales
+const PQ=Object.fromEntries(lines(`
+vanco|Trop vite, elle libère de l'histamine : visage et cou rouges, chute de tension, rarement arrêt cardiaque. Trop concentrée, elle brûle la veine. Donc 5 mg/mL au plus et 10 mg/min au plus.|V
+aciclo|Trop vite ou trop concentré, il forme des cristaux dans les tubules du rein et peut bloquer le rein. Donc 5 mg/mL au plus, en 1 h, avec une bonne hydratation.|V
+sxt|L'ampoule est un concentré très basique, avec de l'alcool et du propylène glycol. Peu diluée, elle précipite et irrite la veine. Donc 125 cc par ampoule ; jeter si trouble.|V
+genta amik|Une forte dose passe en une seule fois : 30 min évitent un pic trop brutal, avec un risque de paralysie des muscles, surtout si myasthénie ou curares. MSF accepte la gentamicine en IV lente de 3 min ; le tableau français préfère la perfusion.|K
+clinda|En injection rapide, elle peut faire chuter la tension et arrêter le cœur. Donc 18 mg/mL au plus et 30 mg/min au plus.|K
+gancic|Il est très basique et brûle la veine. Un passage rapide augmente aussi sa toxicité.|K
+ampho|Passée vite, elle donne fièvre, frissons, chute de tension et troubles du rythme. Dans le sérum salé, elle précipite : G5 % seulement.|K
+azithro|Trop vite, risque de trouble du rythme (QT long) et veine irritée.|K
+vorico|Trop vite, malaise, rougeur et troubles de la vision. Donc 3 mg/kg par heure au plus.|K
+echino|Trop vite, elle libère de l'histamine : rougeur, démangeaisons, chute de tension.|K
+imi|Trop vite, nausées et vomissements ; à forte dose, convulsions.|K
+penig|À forte dose, elle irrite la veine, et un pic trop haut peut donner des convulsions.|K
+cloxa|Elle irrite beaucoup les veines : diluer et passer en 1 h limite la veinite.|K
+piptazo|Dose de 4 g, trop concentrée pour une injection directe. Une perfusion plus longue agit aussi plus longtemps sur le germe.|K
+erta|La notice prévoit une perfusion de 30 min, et seulement dans du sérum salé.|K
+mero2|Pour 2 g, la perfusion de 3 h garde plus longtemps un taux efficace dans le sang.|K
+ctxM|La dose dépasse 2 g : trop concentrée pour passer en direct sans risque pour la veine et le cœur.|K
+amox|Au-dessus de 1 g par injection, il faut perfuser : risque de cristaux dans les urines et de convulsions.|K
+amoxclav|La stabilité est courte et la veine s'irrite vite. Sérum salé seulement, à passer tout de suite.|K
+cefox|La perfusion de 4 h garde un taux efficace plus longtemps contre une BLSE.|K
+croM|Pour une dose de méningite, la perfusion de 30 min est préférée à l'injection directe.|K
+metro cipro levo linez fluco|Le fabricant l'a déjà dilué. Ne rien ajouter, mais respecter la durée de passage.|V
+ivd|Ce produit reste stable et bien supporté en petit volume. La perfusion fatigue moins la veine ; le direct est utile en urgence ou si l'eau est limitée.|K
+`).flatMap(r=>r[0].split(' ').map(c=>[c,r])));

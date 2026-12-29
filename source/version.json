@@ -1,12 +1,11 @@
 {
- "v": 19,
- "nom": "2.6.0",
+ "v": 20,
+ "nom": "2.6.1",
  "date": "2026-12-29",
  "nouveautes": [
-  "Feuille de traitement refaite : choisis la maladie, et la fiche complète s'affiche tout de suite, avec dose, rythme, voie, dilution, sérum salé, Perfalgan et surveillance.",
-  "Entre la clairance : les doses de la fiche s'adaptent, avec la dose normale et la source écrites dessous. Calcul de la clairance et hémodialyse dans la même page.",
-  "Bouton « Changer » pour prendre l'autre médicament possible, et boutons Zophren, Lovenox, oméprazole.",
-  "Sans poids écrit, la fiche est calculée pour 60 kg : mets toujours le vrai poids.",
-  "Lignes habituelles et surveillance : connaissances générales, à vérifier au RCP."
+  "Feuille de traitement : chaque produit injectable dit s'il faut le diluer, s'il est prêt à l'emploi, ou s'il peut passer en injection directe (bouton).",
+  "« Pourquoi ? » sous chaque produit : la raison de la dilution, ou du passage en direct.",
+  "« Après test » est écrit sur les bêta-lactamines injectables, sauf dans les urgences comme la méningite ou le sepsis. Un bouton permet de l'enlever.",
+  "Question sur l'allergie aux pénicillines : la fiche marque les médicaments contre-indiqués ou à discuter."
  ]
 }
