@@ -1,15 +1,15 @@
 {
- "v": 18,
- "nom": "2.5.0",
+ "v": 19,
+ "nom": "2.6.0",
  "date": "2026-12-29",
  "nouveautes": [
-  "Nouvel outil « Feuille de traitement » : choisis une maladie ou un médicament, entre le poids, et la feuille se remplit avec les doses, la dilution, la durée et la surveillance.",
-  "S'il y a un doute, elle écrit « DOSE À CHOISIR » ou « VOIE À CHOISIR » : complète avant de recopier.",
-  "« Relire une dose » : compare une dose déjà écrite avec le poids du patient.",
-  "Cinq modèles déjà remplis : méningo-encéphalite, pneumocystose, Pseudomonas, tuberculose, douleur et fièvre.",
-  "Les surveillances viennent de connaissances générales : à vérifier au RCP."
+  "Feuille de traitement refaite : choisis la maladie, et la fiche complète s'affiche tout de suite, avec dose, rythme, voie, dilution, sérum salé, Perfalgan et surveillance.",
+  "Entre la clairance : les doses de la fiche s'adaptent, avec la dose normale et la source écrites dessous. Calcul de la clairance et hémodialyse dans la même page.",
+  "Bouton « Changer » pour prendre l'autre médicament possible, et boutons Zophren, Lovenox, oméprazole.",
+  "Sans poids écrit, la fiche est calculée pour 60 kg : mets toujours le vrai poids.",
+  "Lignes habituelles et surveillance : connaissances générales, à vérifier au RCP."
  ],
  "fichier": "app.html",
- "sha256": "15faa4006a1a7cf5ffd35f128734b6cbc25f2be823958726d4bfd0c8769a9aae",
- "octets": 4189625
+ "sha256": "09992fbfa11fe37251c427a49a3b6dc965f8df0171d4313e7971c179ca29754b",
+ "octets": 4204202
 }

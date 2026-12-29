@@ -1,25 +1,507 @@
-// FEUILLES DE TRAITEMENT : modèles d'adulte, sans aucune donnée de patient
-const FS={S:'SPILF, méningites, 2018-2019',A:'ANSM, aminosides',P:'ANSM, paracétamol injectable, 2024-2026',O:'OMEDIT Centre-Val de Loire, 2024',T:'Tableau de comprimés de l\'app (programme algérien)',U:'Recommandations américaines (pneumocystose)',K:'Connaissances générales, à vérifier au RCP'};
-const FE=[
-{id:'menenc',n:'Méningo-encéphalite, germe inconnu',s:'Céfotaxime, amoxicilline, gentamicine, aciclovir',d:['meningite','encephherp','listeriose'],
- o:[['c3g','Céphalosporine',[['ctx','Céfotaxime (Claforan)'],['cro','Ceftriaxone, si céfotaxime en rupture']]],['lis','Risque de Listeria ?',[['o','Oui : âge, grossesse, immunodépression, début progressif, rhombencéphalite'],['n','Non']]],['hsv','Encéphalite possible ?',[['o','Oui : confusion, convulsions, déficit'],['n','Non']]]],
- v:['Conscience (Glasgow), convulsions, raideur','Température, TA, pouls, saturation, diurèse','Créatinine et ionogramme à J0, puis au moins toutes les 48 h (gentamicine et aciclovir abîment le rein)','Résultats du LCR, hémocultures, PCR HSV : arrêter ce qui ne sert plus'],
- w:['Rupture de céphalosporine : la remplacer le jour même. Amoxicilline et gentamicine seules ne couvrent pas bien le pneumocoque de sensibilité diminuée ni Haemophilus.','Énoxaparine et ponction lombaire : attendre au moins 12 h après une dose préventive, puis au moins 4 h après la ponction avant la dose suivante.','Dexaméthasone : l\'arrêter si Listeria est confirmée.','Aciclovir : bien hydrater, 1 h de perfusion, jamais en direct.'],so:'SOK'},
-{id:'pcp',n:'Pneumocystose',s:'Cotrimoxazole à forte dose, injectable ou comprimés',d:['pneumocystose'],
- o:[['sxt','Forme',[['iv','Injectable (ampoules à 80 mg de triméthoprime)'],['po','Comprimés 960 mg, si rupture ou forme peu grave']]],['cor','PaO2 inférieure à 70 mmHg ?',[['o','Oui : ajouter la prednisone'],['n','Non ou inconnue']]],['pyo','Surinfection à Pseudomonas possible ?',[['n','Non'],['o','Oui : ajouter la ceftazidime']]]],
- v:['Saturation, fréquence respiratoire, température, TA','Glycémie capillaire (corticoïdes, et hypoglycémie possible sous cotrimoxazole)','Kaliémie, créatinine, NFS, transaminases 2 à 3 fois par semaine','Peau : éruption, surtout entre J8 et J12'],
- w:['Gaz du sang à faire : c\'est la PaO2 qui décide des corticoïdes, à débuter dans les 72 h.','Compter l\'eau : 125 mL par ampoule. Avec 12 ampoules, 1,5 L par jour avant toute autre perfusion.','Test VIH et CD4 si non faits. G6PD si possible.','Après 21 jours : passer à la dose préventive, ne pas arrêter net.'],so:'UOK'},
-{id:'pyo',n:'Infection à Pseudomonas suspectée ou prouvée',s:'Ceftazidime et amikacine',d:['pavm','infcath'],
- o:[['ami','Ajouter l\'amikacine ?',[['o','Oui : sepsis, choc ou germe résistant possible'],['n','Non']]]],
- v:['Température, TA, pouls, diurèse','Créatinine avant l\'amikacine, puis toutes les 48 h','Taux résiduel d\'amikacine avant la 3e dose si traitement de plus de 5 jours, ou dès la 1re réinjection si rein altéré','Antibiogramme à 48 h : désescalade'],
- w:['Amikacine : une seule injection par jour, pas deux. Le pic fait l\'efficacité.','Durée : souvent 1 à 3 jours, 5 au plus.','Sujet âgé ou rein altéré : garder la première dose, puis espacer selon le taux résiduel.','Ceftazidime : inactive sur l\'entérocoque, les anaérobies et presque inactive sur S. aureus.','Jamais les deux dans la même poche : rincer entre les deux.'],so:'AOK'},
-{id:'tb',n:'Tuberculose pulmonaire, début',s:'RHZE en comprimés',d:['tuberculose'],o:[],
- v:['Poids chaque semaine, température','Transaminases à J0, puis à J15 et si nausées, ictère ou douleur du foie','Vision des couleurs et acuité avant l\'éthambutol, puis chaque mois','Crachats : contrôle à la fin du 2e mois'],
- w:['Écrire le nombre de comprimés et l\'heure, pas seulement « RHZE ».','Isolement respiratoire, masque FFP2 pour le personnel, déclaration, enquête autour du cas.','Test VIH, créatinine, uricémie si goutte.','Rifampicine : contraception orale, anticoagulants, antirétroviraux et corticoïdes perdent leur effet.','Vitamine B6 si grossesse, alcool, diabète, VIH, dénutrition ou neuropathie.'],so:'TPK'},
-{id:'sympt',n:'Douleur et fièvre seules',s:'Paracétamol, et précautions avec les anti-inflammatoires',d:[],o:[['ains','Ajouter le diclofénac ?',[['n','Non'],['o','Oui, infection écartée ou bien couverte']]]],
- v:['Température avant chaque dose','Douleur de 0 à 10, avant et 1 h après','Créatinine si anti-inflammatoire'],
- w:['Diclofénac en infectiologie : il cache la fièvre et peut aggraver une infection de la peau, des poumons ou de la gorge.','Contre-indiqué : grossesse à partir de 24 semaines d\'aménorrhée, ulcère, insuffisance rénale, cardiaque ou hépatique, dengue possible.','Injection IM : pas chez un patient sous anticoagulant.','Chez une femme jeune : test de grossesse d\'abord.'],so:'PK'}];
-// Relire une dose : id | nom | cible basse | cible haute (mg/kg/j) | dose fixe max par jour (mg) | note | source
+// FEUILLES DE TRAITEMENT, adulte, rein normal. Aucune donnée de patient.
+// Doses reprises de posologies.js ; dilutions de perfusions.js. Écriture courte, comme sur une fiche de service.
+// PR : code | médicament de l'app | nom écrit | dose | rythme | voie | préparation | fin
+// dose : texte ; k10 = mg/kg par prise ; K300/4 = mg/kg/j divisé par 4 ; puis :arrondi:plafond par prise (mg)
+// préparation : texte ; c5 = volume calculé pour 5 mg/mL au plus
+const PR=Object.fromEntries(lines(`
+cro1|c3g|Ceftriaxone|1 g|/24h|IVL|dans 100 cc de SSI, en 30 min|
+cro2|c3g|Ceftriaxone|2 g|/24h|IVL|dans 100 cc de SSI, en 30 min|
+cro4|c3g|Ceftriaxone|2 g|/12h|IVL|dans 100 cc de SSI, en 30 min|
+croM|c3g|Ceftriaxone|K100/2:500:2000|/12h|IVL|dans 100 cc de SSI, en 30 min|
+croU|c3g|Ceftriaxone|2 g|tout de suite, une fois|IV ou IM||
+croim|c3g|Ceftriaxone|1 g|dose unique|IM||
+croim2|c3g|Ceftriaxone|250 mg|dose unique|IM||
+croiv1|c3g|Ceftriaxone|1 g|dose unique|IM ou IV||
+ctx1|c3g|Céfotaxime (Claforan)|1 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+ctx2|c3g|Céfotaxime (Claforan)|2 g|/08h|IVL|dans 100 cc de SSI, en 30 à 60 min|
+ctxM|c3g|Céfotaxime (Claforan)|K300/4:500:6000|/06h|IVL|c20, en 60 min|
+cefix|cefix|Céfixime|200 mg|/12h|per os||
+cefox|cefox|Céfoxitine|2 g|/06h|IVL|dans 100 cc de SSI, en 4 h|
+amoxpo|amox|Amoxicilline|1 g|/08h|per os||
+amoxp2|amox|Amoxicilline|1 g|/12h|per os||
+amox50|amox|Amoxicilline|K50/3:500:2000|/08h|per os||
+amoxiv|amox|Amoxicilline|K100/4:500:2000|/06h|IVL|dans 100 cc de SSI, en 30 à 60 min|
+amoxM|amox|Amoxicilline|K200/6:500:2500|/04h|IVL|c20, en 30 à 60 min|
+amoxE|amox|Amoxicilline|K200/6:500:2000|/04h|IVL|dans 100 cc de SSI, en 30 à 60 min|
+augpo|amoxclav|Amoxicilline-acide clavulanique (Augmentin)|1 g|/08h|per os||
+augiv|amoxclav|Amoxicilline-acide clavulanique|1 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+cloxa|cloxa|Cloxacilline|K150/6:500:2000|/04h|IVL|dans 100 cc de SSI, en 1 h|
+cloxaE|cloxa|Cloxacilline|2 g|/04h|IVL|dans 100 cc de SSI, en 1 h|
+cefaz|cefaz|Céfazoline|K100/3:500:4000|/08h|IVL|dans 100 cc de SSI, en 30 à 60 min|
+cefazE|cefaz|Céfazoline|2 g|/08h|IVL|dans 100 cc de SSI, en 30 à 60 min|
+cefal|cefaz|Céfalexine|K50/3:500:2000|/08h|per os||
+cefta1|cefta|Ceftazidime (Fortum)|1 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+cefta2|cefta|Ceftazidime (Fortum)|2 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+fep1|cefep|Céfépime|1 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+fep2|cefep|Céfépime|2 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+taz|piptazo|Pipéracilline-tazobactam|4 g|/06h|IVL|dans 100 cc de SSI, en 30 min|
+tazH|piptazo|Pipéracilline-tazobactam|4 g|/06h|IVL|dans 100 cc de SSI, en 3 h|
+taz8|piptazo|Pipéracilline-tazobactam|4 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+temo|temo|Témocilline|2 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+mero1|mero|Méropénème|1 g|/08h|IVL|dans 100 cc de SSI, en 30 min|
+mero2|mero|Méropénème|2 g|/08h|IVL|dans 100 cc de SSI, en 3 h|
+imi1|imi|Imipénème|1 g|/08h|IVL|dans 200 cc de SSI, en 1 h|
+erta|erta|Ertapénème|1 g|/24h|IVL|dans 50 cc de SSI, en 30 min|
+peni3|penig|Pénicilline G|4 MUI|/04h|IVL|dans 100 cc de SSI, en 1 à 2 h|
+peni2|penig|Pénicilline G|3 MUI|/04h|IVL|dans 100 cc de SSI, en 1 à 2 h|
+benz|penig|Benzathine benzylpénicilline (Extencilline)|2,4 MUI|une injection|IM profonde, jamais en IV||tardive : 3 injections à 1 semaine d'intervalle
+benz12|penig|Benzathine benzylpénicilline (Extencilline)|1,2 MUI|toutes les 3 à 4 semaines|IM profonde, jamais en IV||
+vanC|vanco|Vancomycine, dose de charge|k25:250:2500|une fois|IVL|c5, @van|
+vanE|vanco|Vancomycine, ensuite|K30/2:250|/12h|IVL|c5, @van|taux résiduel avant la 4e dose
+vanMC|vanco|Vancomycine, dose de charge|k30:250:2500|une fois|IVL|c5, @van|
+vanM|vanco|Vancomycine, ensuite|K50/1:500|/24h|IV continue|c5, sur 24 h|taux sanguin à 24 h
+vanpo|vanco|Vancomycine|125 mg|/06h|per os||10 jours
+vanpo5|vanco|Vancomycine|500 mg|/06h|per os ou sonde||
+dapto|dapto|Daptomycine|k10:50|/24h|IVL|dans 50 cc de SSI, en 30 min|
+linez|linez|Linézolide|600 mg|/12h|IVL ou per os|flacon prêt, en 1 h|
+linez24|linez|Linézolide|600 mg|/24h|per os||
+genta6|genta|Gentamicine|k6:20|/24h|IVL|dans 100 cc de SSI, en 30 min|une seule injection par jour, 1 à 3 jours, 5 au plus
+genta5|genta|Gentamicine|k5:20|/24h|IVL|dans 100 cc de SSI, en 30 min|une seule injection par jour, 5 jours
+genta5b|genta|Gentamicine|k5:20|/24h|IVL|dans 100 cc de SSI, en 30 min|une seule injection par jour, 2 semaines
+genta3|genta|Gentamicine|k3:20:240|/24h|IVL|dans 100 cc de SSI, en 30 min|une seule injection par jour, 2 semaines
+genta5t|genta|Gentamicine|k5:20|/24h|IVL|dans 100 cc de SSI, en 30 min|une seule injection par jour
+strep|strepto|Streptomycine|1 g|/24h|IM||2 semaines
+amik|amik|Amikacine|k25:50|/24h|IVL|c20, en 30 min|une seule injection par jour, 1 à 3 jours, 5 au plus
+amik30|amik|Amikacine|k30:50|dose unique|IVL|c20, en 30 min|
+amik15|amik|Amikacine|k15:50|/24h|IVL|c20, en 30 min|une seule injection par jour
+cipo|cipro|Ciprofloxacine|500 mg|/12h|per os||
+cipoH|cipro|Ciprofloxacine|750 mg|/12h|per os||
+cipiv|cipro|Ciprofloxacine|400 mg|/08h|IVL|flacon prêt, en 60 min|
+levo|levo|Lévofloxacine|500 mg|/24h|per os||
+levo2|levo|Lévofloxacine|500 mg|/12h|per os||
+levoiv|levo|Lévofloxacine|500 mg|/12h|IVL|flacon prêt, en plus de 60 min|
+moxi|moxi|Moxifloxacine|400 mg|/24h|per os||
+sxt|sxt|Cotrimoxazole (Bactrim forte 960)|1 cp|/12h|per os||
+sxtprev|sxt|Cotrimoxazole (Bactrim forte 960)|1 cp|/24h|per os||
+sxtpcp|sxt|Cotrimoxazole (Bactrim injectable)|@sxtiv|||dans du G5 %|21 jours
+sxtpcpo|sxt|Cotrimoxazole (Bactrim forte 960)|@sxtpo||per os||21 jours
+sxtM|sxt|Cotrimoxazole (Bactrim injectable)|@sxtiv|||dans du G5 %|
+sxttox|sxt|Cotrimoxazole (Bactrim forte 960)|@sxttox|/12h|per os||
+doxy|doxy|Doxycycline|100 mg|/12h|per os, au repas||
+doxy300|doxy|Doxycycline|300 mg|dose unique|per os||
+azi|azithro|Azithromycine|500 mg|/24h|per os||
+azi5|azithro|Azithromycine|500 mg|J1, puis 250 mg/24h de J2 à J5|per os||
+azi1|azithro|Azithromycine|1 g|dose unique|per os||
+azity|azithro|Azithromycine|1 g|J1, puis 500 mg/24h|per os||
+azimac|azithro|Azithromycine|500 mg|/24h|per os||
+spira|azithro|Spiramycine|3 MUI|/08h|IVL|dans 100 cc de G5 %, en 1 h|
+clinda|clinda|Clindamycine|600 mg|/08h|IVL|dans 50 cc de SSI, en 20 min|
+clindaH|clinda|Clindamycine|900 mg|/08h|IVL|dans 100 cc de SSI, en 30 min|
+clindapo|clinda|Clindamycine|600 mg|/08h|per os||
+clindav|clinda|Clindamycine crème à 2 %|1 applicateur|le soir|voie vaginale||7 jours
+metro|metro|Métronidazole (Flagyl)|500 mg|/08h|IVL|flacon prêt, en 30 à 60 min|
+metropo|metro|Métronidazole (Flagyl)|500 mg|/08h|per os||
+metro12|metro|Métronidazole (Flagyl)|500 mg|/12h|per os||7 jours
+metro12b|metro|Métronidazole (Flagyl)|500 mg|/12h|per os||10 jours
+metro250|metro|Métronidazole (Flagyl)|250 mg|/08h|per os||5 jours
+bismuth|metro|Quadrithérapie bismuthée|3 gélules|4 fois par jour|per os, avec un IPP||10 jours
+rif6|rifam|Rifampicine|600 mg|/24h|per os, à jeun||
+rifE|rifam|Rifampicine|300 mg|/08h|per os||
+rif10|rifam|Rifampicine|k10:150:600|/24h|per os, à jeun||
+rifmens|rifam|Rifampicine|600 mg|une fois par mois|per os||
+rhze|rifam|RHZE 150/75/400/275 mg|@tb|en une prise|per os, à jeun||2 mois, puis RH même nombre de cp
+rh3|rifam|RH 150/75 mg|@itl|en une prise|per os, à jeun||3 mois
+inh|inh|Isoniazide|k5:50:300|/24h|per os, à jeun||6 mois
+emb|emb|Éthambutol|k15:100|/24h|per os||
+bedaq|bedaq|Bédaquiline|400 mg|/24h 2 semaines, puis 200 mg 3 fois par semaine|per os||
+fosfot|fosfot|Fosfomycine-trométamol (Monuril)|3 g|dose unique|per os||
+fosfot3|fosfot|Fosfomycine-trométamol (Monuril)|3 g|à J1, J3 et J5|per os||
+nitro|nitro|Nitrofurantoïne|100 mg|/08h|per os||
+pivme|pivme|Pivmécillinam|400 mg|/12h|per os||
+fidaxo|fidaxo|Fidaxomicine|200 mg|/12h|per os||10 jours
+caspo|echino|Caspofungine|70 mg|à J1, puis 50 mg/24h|IVL|dans 250 cc de SSI, en 1 h|
+fluco|fluco|Fluconazole|800 mg|à J1, puis 400 mg/24h|IVL ou per os|flacon prêt|
+fluco2|fluco|Fluconazole|200 mg|/24h|per os||
+flucou|fluco|Fluconazole|150 mg|dose unique|per os||
+voriv|vorico|Voriconazole|k6:50|/12h, 2 doses, puis @voriv2 /12h|IVL|c5, en 2 h|
+voripo|vorico|Voriconazole|200 mg|/12h|per os, à jeun||
+ambi3|ampho|Amphotéricine B LIPOSOMALE (AmBisome)|k3:10|/24h|IVL|c2, dans du G5 % seulement, en 1 h|
+ambi5|ampho|Amphotéricine B LIPOSOMALE (AmBisome)|k5:10|/24h|IVL|c2, dans du G5 % seulement, en 1 à 2 h|jusqu'à 10 mg/kg/j si besoin
+ambil|ampho|Amphotéricine B LIPOSOMALE (AmBisome)|k3:10|/24h de J0 à J4, puis une dose à J10|IVL|c2, dans du G5 % seulement, en 1 h|
+flucyt|flucyt|Flucytosine|k25:250|/06h|per os||2 semaines
+terbi|terbi|Terbinafine|250 mg|/24h|per os||
+aciv|aciclo|Aciclovir|k10:50|/08h|IVL|c5, en 1 h|
+valaci|aciclo|Valaciclovir|1 g|/08h|per os||7 jours
+valherp|aciclo|Valaciclovir|500 mg|/12h|per os||5 à 10 jours
+ganci|gancic|Ganciclovir|k5:25|/12h|IVL|c10, en 1 h|
+oselta|oselta|Oseltamivir (Tamiflu)|75 mg|/12h|per os||5 jours
+tld|arv|Dolutégravir-lamivudine-ténofovir 50/300/300|1 cp|/24h|per os||
+tenof|tenof|Ténofovir|1 cp (245 mg)|/24h|per os||
+sofo|sofo|Sofosbuvir-velpatasvir 400/100|1 cp|/24h|per os||12 semaines
+artes|artes|Artésunate|k2,4:1|à H0, H12, H24, puis /24h|IVD lente|c10, avec le bicarbonate fourni puis du G5 % ou SSI|puis relais oral complet
+act|act|Artéméther-luméfantrine 20/120 mg|4 cp|à H0, H8, H24, H36, H48 et H60|per os, au repas||
+albhy|albend|Albendazole|K15/2:200:400|/12h|per os, au repas||
+alb400|albend|Albendazole|400 mg|dose unique|per os||
+alb12|albend|Albendazole|400 mg|/12h|per os, au repas||
+prazi|prazi|Praziquantel|k40:300|dose unique|per os, au repas||
+prazit|prazi|Praziquantel|k10:150|dose unique|per os||
+iverm|iverm|Ivermectine 3 mg|@iver|dose unique|per os, à jeun||
+iverm2|iverm|Ivermectine 3 mg|@iver|dose unique, à répéter à J7-J14|per os, à jeun||
+ivermp|iverm|Ivermectine 3 mg|@iver|/24h|per os||durée selon avis
+antim|antim|Antimoniate de méglumine (Glucantime)|@antim|/24h|IM profonde||28 à 30 jours
+hcq||Hydroxychloroquine (Plaquenil)|200 mg|/08h|per os||
+dexa||Dexaméthasone|10 mg|/06h|IVD||4 jours, 1re dose avant ou avec l'antibiotique
+dexatb||Dexaméthasone|k0,4:1|/24h|IVL||puis dose dégressive, 6 à 8 semaines
+dexacov||Dexaméthasone|6 mg|/24h|IVD ou per os||10 jours au plus
+predpcp||Prednisone, si PaO2 inférieure à 70|40 mg|/12h J1-J5, 40 mg/24h J6-J10, 20 mg/24h J11-J21|per os||
+tricla||Triclabendazole|k10:250|2 prises à 12 h d'intervalle|per os, au repas||
+spirapo|azithro|Spiramycine|3 MUI|/08h|per os||avis spécialisé dès la confirmation
+lovcov||Énoxaparine (Lovenox)|0,4 cc|/24h|SC||
+`).map(r=>[r[0],r]));
+// Schémas : maladie#ligne=codes. « / » = au choix. « T: » = ligne écrite telle quelle
+const SC=Object.fromEntries(`
+meningite#0=dexa ctxM/croM
+meningite#1=dexa ctxM/croM amoxM genta5
+meningite#2=mero2 vanMC+vanM/linez
+meninvirale#1=aciv
+mening_tb#0=rhze dexatb
+encephherp#0=aciv
+abcescer#0=ctxM/croM metro
+abcescer#1=mero2 vanMC+vanM/linez
+listeriose#0=amoxM genta5
+listeriose#1=sxtM
+neurosyph#0=peni3
+neurosyph#1=cro2
+tetanos#0=metro T:Immunoglobulines_antitétaniques_IM,_dose_selon_le_protocole T:Parage_et_nettoyage_de_la_plaie T:Vaccin_antitétanique,_autre_site
+aureus#0=cloxaE/cefaz
+aureus#1=vanC+vanE/dapto
+endocardite#0=amoxE cefaz
+endocardite#1=vanC+vanE/dapto fep2
+endocardite#2=amoxE cro4
+endocardite#3=cloxaE/cefazE
+endocardite#4=cloxaE/cefazE rifE genta3
+endocardite#5=vanC+vanE/dapto
+endocardite#6=peni2/amoxE/cro2
+pericard#1=rhze
+pericard#2=cro2 vanC+vanE
+sepsis#0=cro4/ctx2 amik/genta6
+sepsis#1=mero2 amik
+sepsis#2=mero2/cro4 vanC+vanE
+sepsis#3=cro4 amoxM genta6
+purpuraf#0=croU
+asplenique#0=cro4 vanC+vanE
+choctox#0=cefaz clindaH/linez
+phlebite#0=vanC+vanE fep2
+angine#0=amoxp2
+angine#1=azi
+periamyg#0=augiv
+cellcerv#0=augiv/cro2+metro
+lemierre#0=cro2 metro
+diphterie#0=T:Antitoxine_diphtérique_tout_de_suite,_dose_selon_la_forme peni3/amoxiv/azi
+epiglottite#0=cro2
+otite#0=amoxpo
+otite#1=augpo
+mastoidite#0=cro2 metro
+otitemal#0=cefta2 cipiv
+sinusite#0=amoxpo
+sinusite#1=augpo
+orbite#0=cro4 metro vanC+vanE
+endophtalmie#0=T:Vancomycine_et_ceftazidime_dans_le_vitré,_par_l'ophtalmologue
+mucormyc#0=ambi5
+pac#0=amoxpo
+pac#1=augpo/cro1/ctx1
+pac#2=cro2/ctx2 spira/azi5
+pac#3=azi5/doxy
+legionellose#0=azi
+legionellose#1=levoiv
+pneumatyp#0=azi/doxy
+tuberculose#0=rhze
+miliaire_d#0=rhze
+pleuretb#0=rhze
+empyeme#0=augiv/cro2+metro
+abcespoum#0=augiv
+abcespoum#1=cro2 metro
+inhal#0=augiv
+bpco_d#0=augpo
+bpco_d#1=cefta2/cipoH
+grippe#0=oselta
+coqueluche#0=azi5
+coqueluche#1=sxt
+pneumocystose#0=sxtpcp/sxtpcpo
+pneumocystose#1=sxtpcp/sxtpcpo predpcp
+aspergillose#0=voriv
+aspergillose#1=ambi3
+nocardiose#0=sxtM imi1/linez
+pavm#0=cro2/augiv
+pavm#1=fep2/tazH
+pavm#2=mero2 amik
+pavm#3=linez/vanC+vanE
+appendicite#0=cro2+metro/augiv
+peritonite#0=cro2 metro
+peritonite#1=augiv genta6
+peritonite#2=taz genta6/amik
+peritpost#0=tazH amik
+peritpost#1=mero2/imi1 amik vanC+vanE
+peritpost#2=tazH caspo
+angiocholite#0=cro2 metro
+angiocholite#1=cro2+metro/taz amik
+cholecystite#0=cro2+metro/augiv
+diverticulite#1=augpo
+diverticulite#2=cro2 metro
+abcesfoiep#0=cro2 metro
+amibefoie#0=metro/metropo
+ila#0=ctx1/cro2 T:Albumine_20_%_IV,_dose_selon_le_protocole
+ila#1=taz/mero1
+peritb#0=rhze
+gastroent#1=azi1
+dysenterie#0=azi1/cro2
+dysenterie#1=metropo
+typhoide#0=cro2/azity
+cholera#1=doxy300/azi1 T:Réhydratation_:_SRO_ou_Ringer_lactate_selon_les_pertes
+cdiff_d#0=fidaxo/vanpo
+cdiff_d#1=vanpo5 metro
+cdiff_d#2=fidaxo/vanpo
+cdiff_d#3=vanpo/fidaxo
+giardiase#0=metro250
+hepvirale#1=tenof
+hepvirale#2=sofo
+hydatique#0=albhy
+whipple#0=cro2
+cystite#0=fosfot
+cystite#1=pivme/nitro
+pyelo#0=cro1/ctx1
+pyelo#1=cro2/ctx2/mero2 amik
+pyelo#2=sxt/cipo/cefix
+pyelo#3=taz8/temo/cefox
+pyelo#4=erta/mero1
+prostatite#0=cro1/ctx1
+prostatite#1=sxt/cipo/levo
+prostatite#2=taz8/temo/cefox
+prostatite#3=erta/mero1
+iusonde#0=fep2/taz/mero1
+colurinaire#1=amoxpo/fosfot/pivme
+abcesrein#0=cro2/mero1 amik
+tburo#0=rhze
+bilharziose#0=prazi
+uretrite#0=croim doxy
+uretrite#1=croim azi1
+igh#0=croiv1 doxy metro12b
+syphilis#0=benz
+syphilis#1=doxy
+herpesgen#0=valherp
+chancre#0=azi1/croim2
+chancre#1=doxy
+orchite#0=croim doxy
+orchite#1=cro1/ctx1
+chorio#0=cro2/amoxiv genta6
+endometrite#0=augiv genta6
+mastite#0=augpo/cloxa
+erysipele#0=amox50/amoxiv
+erysipele#1=clindapo/clinda
+erysipele#2=cefaz
+necrosante#0=tazH clindaH
+necrosante#1=tazH clindaH vanC+vanE/linez
+necrosante#2=mero2 amik clindaH
+gazgang#0=peni3/taz clindaH
+abcespeau#1=clindapo/sxt/cefal
+impetigo#1=augpo/cefal
+zona#0=valaci
+zona#1=aciv
+varicelle#0=aciv/valaci
+morsured#0=augpo
+morsured#1=doxy
+griffechat#0=azi5
+pied#0=augpo/cefal
+pied#1=taz vanC+vanE
+leishcut#0=antim
+leishcut#1=antim/ambi3
+charbon#0=cipo/doxy
+gale_d#0=iverm2
+arthrite#0=cefaz/cloxa
+arthrite#1=fep2/cro4 amik
+arthrite#2=cro2
+arthrite#3=levo2+rif6/clindapo
+spondylo#1=vanC+vanE/dapto tazH/fep2
+spondylo#2=levo2 rif6
+pott#0=rhze
+osteoaig#0=cefaz/cloxa
+osteoaig#1=cro4 cefaz
+osteochr#0=levo2+rif6/clindapo
+prothinf#0=vanC+vanE fep2/tazH
+prothinf#1=levo2 rif6
+sacroil#0=doxy genta5b/rif6
+sacroil#1=cefaz/cloxa
+actinomyc#0=peni3/amoxpo
+brucellose#0=doxy genta5b/strep
+brucellose#1=doxy rif6
+brucellose#2=rif6 sxt
+brucellose#3=doxy rif6 genta5b
+boutonneuse#0=doxy
+boutonneuse#1=azi
+fievreq#0=doxy
+fievreq#1=doxy hcq
+leptospirose#0=cro2
+leptospirose#1=amoxpo/doxy
+palu#0=act
+palu#1=artes
+leish#0=ambil
+leish#1=antim
+lyme#0=doxy
+lyme#1=amoxpo
+lyme#2=cro2
+rougeole_d#1=augpo
+anguillulose#0=iverm
+anguillulose#1=ivermp cro2
+tbgang#0=rhze
+toxoplgang#1=sxttox
+primovih#0=tld
+vih#0=tld
+vih#1=tld sxtprev
+toxocer#0=sxttox
+cryptomen#0=ambi3 flucyt
+cmv_d#0=ganci
+candoeso#0=fluco2
+mac_d#0=azimac emb
+neutrofeb#0=fep2/tazH
+neutrofeb#1=mero2 amik
+neutrofeb#2=fep2/tazH vanC+vanE
+neutrofeb#3=mero2/tazH caspo/ambi3
+infcath#0=vanC+vanE fep2/mero2
+infcath#1=caspo
+candidemie#0=caspo
+candidemie#1=fluco
+isosite#1=taz vanC+vanE
+meningnoso#0=mero2/fep2/cefta2 vanMC+vanM/linez
+mediastinite#0=vanC+vanE fep2/tazH
+cystiteh#0=pivme/nitro/fosfot3/amoxpo
+cystiteh#1=fosfot3/nitro/pivme
+pyeloh#0=cro1/ctx1/cipo/levo
+pyeloh#1=cro2/ctx2 amik30
+pyeloh#2=mero2/imi1 amik30
+pyeloh#3=taz8/temo/cefox
+pyeloh#4=erta/mero1
+pyeloh#5=sxt/cipo/levo
+epidurite#0=vanC+vanE fep2/cro4
+epidurite#1=cloxaE/cefaz
+empyemesd#0=ctxM/croM metro
+thrombocer#0=ctxM/croM metro
+neurobruc#0=cro4 doxy rif6
+neurocyst#0=albhy T:Corticoïde_et_antiépileptique_:_doses_du_neurologue
+lemp#0=tld
+raa#0=benz12/amoxp2
+raa#1=azi
+infstim#0=vanC+vanE
+infstim#1=vanC+vanE fep2
+aortite#0=cro4 vanC+vanE/dapto
+hemocneg_d#0=doxy hcq
+hemocneg_d#1=doxy genta3
+hemocneg_d#2=doxy rif6 genta5b
+bactgn#0=cro2/ctx2
+bactgn#1=mero2 amik
+bactgn#2=fep2/cefta2
+conjonct#2=croim
+keratite#1=T:Aciclovir_:_forme_et_dose_de_l'ophtalmologue
+choriotoxo#0=sxttox
+abcesdent#1=amoxpo
+abcesdent#2=augpo
+parotidite#0=augpo/augiv
+retroph#0=augiv/cro2+metro
+ddb#0=augpo
+ddb#1=cipoH/cefta2
+tbmdr#0=bedaq linez24 moxi T:Prétomanide_selon_le_centre_spécialisé
+itl#0=rh3
+itl#1=inh
+aspchron#0=voripo
+mntpoum#0=azimac emb rif10
+psittacose#0=doxy
+psittacose#1=azi
+hpylori#0=bismuth
+hpylori#1=amoxp2 T:Deuxième_antibiotique_selon_antibiogramme,_avec_un_IPP
+colamib#0=metropo
+yersinio#1=cipo/cro2
+pancinf#0=mero2/imi1/tazH
+absplen#0=tazH/cro4+metro
+psoas#0=cro4 metro cefaz
+abcanal#1=augpo
+hepbchron#0=tenof
+hepcchron#0=sofo
+helmint#0=alb400
+helmint#1=prazit
+crypsporid#0=tld
+crypsporid#1=alb12
+perdp#0=T:Céfazoline_ou_vancomycine_avec_ceftazidime_ou_céfépime_dans_le_dialysat_:_protocole_du_centre_de_dialyse
+pyelemph#0=mero2 amik
+candidurie#1=fluco2
+cystrecid#0=fosfot/pivme
+prostchr#0=sxt/cipo/levo
+vaginose#0=metro12
+vaginose#1=clindav
+candvag#1=flucou
+trichomo#0=metro12
+mgen#0=azi5
+mgen#1=moxi
+bartho#1=augpo
+infmatfoet#0=valaci/aciv
+infmatfoet#2=benz
+lymphangite#0=amox50/cefaz
+pyomyo#0=cefaz/cloxa
+pyomyo#1=vanC+vanE
+phlegmonmain#0=augiv
+escinf#0=taz vanC+vanE
+brulinf#0=tazH/fep2/mero2 vanC+vanE
+ecthyma#0=fep2/cefta2/mero2 amik
+teigne#0=terbi
+mycetome#0=sxt amik15
+mycetome#1=voripo
+lepre#0=rifmens T:Clofazimine_et_dapsone_selon_le_programme
+arthreact#1=doxy
+bursite#0=cefaz/cloxa
+tbosseuse#0=rhze
+materiel#0=vanC+vanE fep2/tazH
+materiel#1=levo2 rif6
+fievrerec#0=doxy
+fievrerec#1=cro2
+typhusm#0=doxy
+tularemie#0=doxy/cipo
+tularemie#1=genta5t
+peste#0=genta5t/cipoH/levo
+peste#1=doxy
+trichinel#0=alb12
+toxocarose#0=alb12
+iris#0=tld
+kaposi#0=tld
+histo_d#0=ambi3
+enteroneut#0=tazH/fep2+metro
+enteroneut#1=mero2
+fievregreffe#0=mero2/tazH
+fievregreffe#1=ganci
+fasciolose#0=tricla
+toxogross#0=spirapo
+covid_d#0=dexacov lovcov
+`.trim().split('\n').map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1)]}));
+// Schéma en plus, vu souvent en service
+const SCX={meningite:[["Méningo-encéphalite, germe inconnu","dexa ctxM/croM amoxM genta5 aciv"]],encephherp:[["Germe inconnu : couvrir aussi la méningite","dexa ctxM/croM amoxM genta5 aciv"]],pneumocystose:[["Avec surinfection à Pseudomonas possible","sxtpcp/sxtpcpo cefta2"]],pavm:[["Pseudomonas suspecté","cefta2 amik"]]};
+// Lignes habituelles : id | bouton | texte
+const SUP=[['ssi','Sérum salé'],['para','Perfalgan'],['ond','Zophren'],['lov','Lovenox'],['ipp','Oméprazole'],['dic','Diclofénac']];
+// Surveillance courte par médicament (connaissances générales, à vérifier au RCP)
+const FSU=Object.fromEntries(lines(`
+genta amik strepto|Créatinine /48h, audition
+vanco|Créatinine /48h, taux de vancomycine
+aciclo|Créatinine /48h, bien hydrater
+gancic|NFS 2 fois par semaine, créatinine
+sxt|Kaliémie, créatinine, NFS, peau
+ampho|Créatinine, kaliémie, magnésémie /48h
+dapto|CPK chaque semaine
+linez|NFS et plaquettes chaque semaine
+cipro levo moxi|ECG si risque de QT long, tendons
+fluco vorico|Transaminases, ECG
+echino terbi albend|Transaminases
+rifam|Transaminases à J0 et J15, interactions
+inh|Transaminases
+emb|Vision des couleurs avant et chaque mois
+cefep|Conscience (surtout si rein altéré)
+imi mero erta|Convulsions ; pas d'acide valproïque
+piptazo|Kaliémie, créatinine
+artes|Glycémie, parasitémie, NFS à J7 J14 J21 J28
+act|Parasitémie à J3
+antim|ECG, lipase, transaminases, créatinine chaque semaine
+flucyt|NFS 2 fois par semaine, créatinine
+arv tenof|Créatinine
+bedaq|ECG, transaminases
+clinda|Diarrhée (C. difficile)
+`).flatMap(([k,t])=>k.split(' ').map(x=>[x,t])));
+// Relire une dose : id | nom | cible basse | cible haute (mg/kg/j) | maximum par jour (mg) | note | source
+const FS={S:'SPILF, méningites, 2018-2019',A:'ANSM, aminosides',P:'ANSM, paracétamol injectable, 2024-2026',U:'Recommandations américaines (pneumocystose)',K:'Connaissances générales, à vérifier au RCP'};
 const FV=[
 ['ctx','Céfotaxime, méningite',300,300,0,'Dose si germe inconnu ou pneumocoque ; 200 mg/kg/j pour le méningocoque','S'],
 ['cro','Ceftriaxone, méningite',100,100,4000,'Dose si germe inconnu ou pneumocoque ; 75 mg/kg/j pour le méningocoque','S'],
@@ -29,39 +511,80 @@ const FV=[
 ['aciclo','Aciclovir, encéphalite',30,30,0,'10 mg/kg toutes les 8 h','K'],
 ['sxt','Cotrimoxazole, pneumocystose (compter le triméthoprime)',15,20,0,'80 mg par ampoule, 160 mg par comprimé de 960','U'],
 ['para','Paracétamol injectable',0,60,4000,'3 g par jour au plus si 50 kg ou moins, ou si foie fragile','P']];
-// Surveillance par médicament (connaissances générales, à vérifier au RCP)
-const FSU=Object.fromEntries(lines(`
-genta amik strepto|Créatinine avant, puis toutes les 48 h ; taux résiduel si rein altéré ou plus de 5 jours ; audition et équilibre
-vanco|Créatinine toutes les 48 h ; taux sanguin de vancomycine
-teico|Taux résiduel de téicoplanine ; créatinine
-aciclo|Créatinine toutes les 48 h ; hydratation et diurèse si voie IV
-gancic|NFS 2 fois par semaine ; créatinine
-sxt|Kaliémie, créatinine et NFS ; peau (éruption)
-colis|Créatinine tous les 2 jours ; signes neurologiques
-ampho|Créatinine, kaliémie et magnésémie toutes les 48 h
-dapto|CPK chaque semaine ; douleurs musculaires
-linez|NFS et plaquettes chaque semaine ; antidépresseurs associés
-cipro levo moxi|ECG (QT) si facteur de risque ; tendons ; confusion chez le sujet âgé
-azithro|ECG (QT) si facteur de risque
-fluco vorico|Transaminases ; ECG (QT)
-echino terbi albend|Transaminases
-rifam|Transaminases ; interactions avec tous les autres traitements
-inh pza|Transaminases à J0, J15, puis si signe digestif ou ictère
-emb|Vision des couleurs et acuité avant, puis chaque mois
-cefep cefta|Conscience : confusion ou myoclonies, surtout si rein altéré
-imi imirel mero merovab erta|Convulsions ; pas d'acide valproïque avec un carbapénème
-penig cloxa amox|Peau, NFS si traitement long ; convulsions si forte dose et rein altéré
-piptazo|Kaliémie ; créatinine, surtout avec la vancomycine
-fosfo|Kaliémie et natrémie
-metro|Neuropathie si traitement long ; pas d'alcool
-clinda|Diarrhée : penser à C. difficile
-artes|Glycémie, parasitémie, puis NFS à J7, J14, J21 et J28
-act|Parasitémie à J3 ; ECG si facteur de risque
-antim|ECG, lipase, transaminases et créatinine 1 à 2 fois par semaine
-flucyt chlor|NFS 2 fois par semaine
-arv tenof|Créatinine ; charge virale
-bedaq|ECG (QT) ; transaminases
-fusid tige|Bilan du foie
-`).flatMap(([k,t])=>k.split(' ').map(x=>[x,t])));
-// Existent en IV et par la bouche : la voie est à choisir
-const FIO='amox amoxclav cipro levo moxi sxt doxy linez clinda metro azithro fluco vorico rifam inh fusid cefox'.split(' ');
+// REIN : code | seuil=dose et rythme écrits sur la fiche. N = dose normale. !texte = pas d'ordonnance sans avis.
+// Repris des tableaux de doses.js (F : OMEDIT Pays de la Loire V2.3, avril 2026 ; U : Northwestern, août 2026).
+// Quand le tableau donne une fourchette, une dose de la fourchette ; quand il donne une dose par jour, le nombre de prises est proposé ici.
+const RN=Object.fromEntries(lines(`
+ctx1|F|60=N;30=1 g /12h;15=750 mg /12h;0=750 mg /24h
+ctx2|F|60=N;30=2 g /12h;15=1,5 g /12h;0=1,5 g /24h
+ctxM|F|60=N;30={K225/4:250} /06h;15={K150/4:250} /06h;0={K75/3:250} /08h
+cefix|F|20=N;0=200 mg /24h
+cefox|F|50=N;30=2 g /12h;10=2 g /24h;0=1 g /24h
+amoxpo|F|30=N;15=1 g puis 500 mg /08h;0=1 g puis 750 mg /24h
+amox50|F|30=N;15=1 g puis 500 mg /08h;0=1 g puis 750 mg /24h
+amoxp2|F|30=N;15=1 g puis 500 mg /12h;0=1 g puis 500 mg /24h
+amoxiv|F|30=N;15={K50/3:250} /08h;0={K25/2:250} /12h
+amoxM|F|30=N;15={K100/4:250} /06h;0={K50/3:250} /08h
+amoxE|F|30=N;15={K100/4:250} /06h;0={K50/3:250} /08h
+augpo|F|30=N;15=1 g puis 500 mg /08h;0=1 g puis 750 mg /24h
+augiv|F|30=N;15=1 g puis 500 mg /08h;0=1 g puis 750 mg /24h
+cloxa|F|30=N;0=!aucune donnée sous 30 mL/min. Choisir l'autre médicament, ou avis
+cloxaE|F|30=N;0=!aucune donnée sous 30 mL/min. Choisir l'autre médicament, ou avis
+cefaz|U|60=N;31=2 g /08h;10=2 g /12h;0=2 g /24h
+cefazE|U|60=N;31=2 g /08h;10=2 g /12h;0=2 g /24h
+cefal|F|60=N;30=500 mg /12h;15=500 mg /24h;0=250 mg /24h
+cefta2|F|60=N;30=2 g /12h;15=2 g /24h;0=1 g /24h
+fep2|F|50=N;30=1 g /08h;10=1 g /12h;0=1 g /24h
+taz|F|40=N;20=4 g /08h;0=4 g /12h
+tazH|F|40=N;20=4 g /08h;0=4 g /12h
+taz8|F|20=N;0=4 g /12h
+temo|F|60=N;30=1 g /12h;15=1 g /24h;0=500 mg /24h
+mero1|F|50=N;25=1 g /12h;0=500 mg /12h
+mero2|F|50=N;25=2 g /12h;0=1 g /12h
+imi1|F|70=N;40=500 mg /06h;20=500 mg /08h;0=500 mg /12h
+erta|F|30=N;0=500 mg /24h
+peni3|F|50=N;45=3 MUI /04h;30=2 MUI /04h;15=1 MUI /04h;0=0,5 MUI /06h
+peni2|F|45=N;30=2 MUI /04h;15=1 MUI /04h;0=0,5 MUI /06h
+benz|F|50=N;15=1,8 MUI une injection;0=!aucune donnée sous 15 mL/min, avis
+benz12|F|50=N;15=0,9 MUI toutes les 3 à 4 semaines;0=!aucune donnée sous 15 mL/min, avis
+vanE|F|60=N;0=~pas de rythme fixe, dose suivante selon le taux sanguin de vancomycine
+vanM|F|60=N;0=~pas de rythme fixe, dose suivante selon le taux sanguin de vancomycine
+dapto|F|30=N;0={k10:50} /48h
+genta6|F|60=N;0={k6:20} UNE injection, puis seulement selon le taux résiduel
+genta5|F|60=N;0={k5:20} UNE injection, puis seulement selon le taux résiduel
+genta5b|F|60=N;0={k5:20} UNE injection, puis seulement selon le taux résiduel
+genta5t|F|60=N;0={k5:20} UNE injection, puis seulement selon le taux résiduel
+genta3|F|60=N;0={k3:20:240} UNE injection, puis seulement selon le taux résiduel
+amik|F|60=N;0={k25:50} UNE injection, puis seulement selon le taux résiduel
+amik15|F|60=N;0={k15:50} UNE injection, puis seulement selon le taux résiduel
+cipo|F|30=N;0=500 mg /24h
+cipoH|F|60=N;30=500 mg /12h;0=500 mg /24h
+cipiv|F|60=N;30=400 mg /12h;0=400 mg /24h
+levo|F|60=N;30=500 mg puis 250 mg /24h;15=500 mg puis 250 mg /48h;0=500 mg puis 125 mg /48h
+levo2|F|60=N;30=500 mg puis 250 mg /12h;15=500 mg puis 250 mg /24h;0=500 mg puis 250 mg /48h
+levoiv|F|60=N;30=500 mg puis 250 mg /12h;15=500 mg puis 250 mg /24h;0=500 mg puis 250 mg /48h
+sxt|F|30=N;15=1 cp /24h;0=!contre-indiqué sous 15 mL/min
+sxtprev|F|15=N;0=!contre-indiqué sous 15 mL/min
+sxtpcp|U|31=N;10=@amp /12h;0=!dose réduite seulement avec avis spécialisé
+sxtM|U|31=N;10=@amp /12h;0=!dose réduite seulement avec avis spécialisé
+sxtpcpo|U|31=N;10=@cp /12h;0=!dose réduite seulement avec avis spécialisé
+metro|F|15=N;0=250 mg /08h
+metropo|F|15=N;0=250 mg /08h
+inh|F|30=N;0={k5:50:200} /24h
+emb|F|70=N;0={k10:100} /24h
+nitro|F|60=N;30=!déconseillé sous 60 mL/min. Choisir l'autre médicament;0=!contre-indiqué
+pivme|F|30=N;15=400 mg puis 200 mg /12h;0=400 mg puis 200 mg /24h
+fluco|U|31=N;10=800 mg à J1, puis 200 mg /24h;0=100 mg /24h
+aciv|U|51=N;31={k10:50} /12h;10={k10:50} /24h;0={k5:50} /24h
+valaci|U|51=N;31=1 g /12h;10=1 g /24h;0=500 mg /24h
+ganci|U|70=N;50={k5:25} puis {k2,5:25} /12h;25={k5:25} puis {k2,5:25} /24h;10={k5:25} puis {k1,25:5} /24h;0=!avis spécialisé
+oselta|U|60=N;31=75 mg puis 30 mg /12h;10=30 mg /24h;0=30 mg /48h
+`).map(r=>[r[0],{s:r[1],b:r[2].split(';').map(x=>{const i=x.indexOf('=');return[+x.slice(0,i),x.slice(i+1)]})}]));
+// Sans adaptation dans le tableau
+const RN0='cro1 cro2 cro4 croU croim croim2 croiv1 vanC vanMC vanpo vanpo5 amik30 moxi doxy doxy300 azi azi5 azi1 azity azimac spira spirapo clinda clindaH clindapo clindav fosfot fosfot3 fidaxo caspo rif10 rifmens ambi3 ambi5 ambil voripo bedaq'.split(' ');
+// Sous 30 mL/min, l'association fixe ne convient plus : comprimés séparés
+Object.assign(PR,Object.fromEntries(lines(`
+inhR|inh|Isoniazide|k5:50:200|/24h|per os, à jeun||
+pzaR|pza|Pyrazinamide|k30:100|/48h|per os||2 mois
+embR|emb|Éthambutol|k10:100|/24h|per os||2 mois
+`).map(r=>[r[0],r])));RN0.push('inhR','pzaR','embR');
