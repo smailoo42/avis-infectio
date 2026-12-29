@@ -1,14 +1,15 @@
 {
- "v": 20,
- "nom": "2.6.1",
+ "v": 22,
+ "nom": "2.8.0",
  "date": "2026-12-29",
  "nouveautes": [
-  "Feuille de traitement : chaque produit injectable dit s'il faut le diluer, s'il est prêt à l'emploi, ou s'il peut passer en injection directe (bouton).",
-  "« Pourquoi ? » sous chaque produit : la raison de la dilution, ou du passage en direct.",
-  "« Après test » est écrit sur les bêta-lactamines injectables, sauf dans les urgences comme la méningite ou le sepsis. Un bouton permet de l'enlever.",
-  "Question sur l'allergie aux pénicillines : la fiche marque les médicaments contre-indiqués ou à discuter."
+  "Nouveau : Traitement probabiliste. Quoi débuter, ce qui change si un antibiotique est déjà reçu ou si une résistance est à craindre, et quoi ne pas ajouter.",
+  "Écrans allégés : chaque page montre d'abord l'essentiel, le reste s'ouvre d'un appui. Rien n'a été supprimé.",
+  "Accueil : la recherche et quatre boutons. Outils : cinq groupes au lieu d'une longue liste.",
+  "Maladies et médicaments : rangés par groupe à ouvrir. Le point rouge veut dire « urgence possible ».",
+  "Feuille de traitement : fiche propre, et bouton « Modifier la fiche » pour changer, enlever ou ajouter un médicament."
  ],
  "fichier": "app.html",
- "sha256": "07bb9a27d4c04defacae07fbf291d19f1e94c90c1ea3de043ed478547ef087fa",
- "octets": 4210540
+ "sha256": "8752ed358d41f921f9c423ae401f8238c8ab119b80c9be553e6975c319e17689",
+ "octets": 4228932
 }
